@@ -1,4 +1,4 @@
-# MrCru Daily Takes
+# Drink Different (MrCru Daily Takes)
 
 A fresh set of wine articles every morning, each with a ready-to-paste LinkedIn post for the MrCru page and a personal repost.
 

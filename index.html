@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MrCru Daily Takes</title>
+<title>Drink Different</title>
 <style>
   @font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2")}
   @font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2")}
@@ -78,7 +78,7 @@
 <body>
 <div class="page">
   <div class="top">
-    <div class="brand">MrCru Daily Takes</div>
+    <div class="brand">Drink Different</div>
     <nav class="nav" aria-label="Editions">
       <button id="older" type="button">Earlier</button>
       <button id="newer" type="button">Later</button>
@@ -128,7 +128,7 @@
   function render(ed){
     var list = ed.articles || [];
     elDate.textContent = fmt(ed.date, {day:'numeric', month:'long', year:'numeric'});
-    document.title = 'MrCru Daily Takes, ' + fmt(ed.date, {day:'numeric', month:'long'});
+    document.title = 'Drink Different, ' + fmt(ed.date, {day:'numeric', month:'long'});
     elLede.textContent = fmt(ed.date, {weekday:'long'}) + '. ' + (NUM[list.length] || list.length) + (list.length === 1 ? ' piece' : ' pieces') + ' to post about.';
     main.textContent = '';
     list.forEach(function(a){
