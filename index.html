@@ -87,7 +87,7 @@
     elDate.textContent = fmt(ed.date);
     (ed.articles || []).forEach(function(a){
       var art = el('article');
-      var meta = el('div','meta', (a.source || '') + (a.published ? ' · ' + fmt(a.published).replace(/^\w+ /,'') : ''));
+      var meta = el('div','meta', (a.source || '') + (a.published ? ' · ' + fmt(a.published).replace(/^\w+,\s*/,'') : ''));
       if(a.type && a.type !== 'article') meta.appendChild(el('span','tag', a.type));
       if(a.language) meta.appendChild(el('span','tag', a.language.toUpperCase()));
       if(a.paywalled) meta.appendChild(el('span','tag','paywall'));
