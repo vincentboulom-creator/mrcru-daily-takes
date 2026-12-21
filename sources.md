@@ -31,5 +31,32 @@ The daily run checks these first, then searches more widely. Add or remove lines
 - Tim Atkin MW — https://www.timatkin.com — independent critic with opinionated columns
 - Business of Drinks — https://www.businessofdrinks.com — strategy-led drinks newsletter and podcast
 
+## Substacks & independent newsletters
+Read each one through its feed: add `/feed` to the address (e.g. https://robertejoseph.substack.com/feed). The feed lists the newest posts with dates and links; the `/archive` page can be out of date. Posts marked paid only show a preview: tag them paywalled.
+- Wine Thinking (Robert Joseph) — https://robertejoseph.substack.com — industry analysis, pricing, premiumisation, contrarian
+- Fermentation (Tom Wark) — https://tomwark.substack.com — wine business, media and politics, US trade
+- The Sauce (Dave Hynes) — https://saucedinfo.substack.com — market insights and culture trends
+- The One Minute Wine Guy (James Nokes) — https://1minutewineguy.substack.com — industry storytelling and headwinds
+- Jim Silver — https://jimsilver.substack.com — the business side of the wine business
+- Dave McIntyre's WineLine — https://dmwineline.substack.com — former Washington Post wine columnist
+- The Feiring Line (Alice Feiring) — https://feiring.substack.com — opinionated writing on wine and culture
+- Hudin (Miquel Hudin) — https://newsletter.hudin.com — wine media and European regions
+- Organic Wines Uncorked (Pam Strayer) — https://organicwineuncorked.substack.com — data-led pieces on market shifts
+- Le vin en héritage (Sandrine Audegond) — https://sandrineaudegond.substack.com — French, wine as culture
+- Discovery: https://substack.com/top/wine and the Global Wine Newsletter Directory at https://grapenomad.substack.com/p/global-wine-newsletter-directory
+
+## Asia-Pacific
+- Vino Joy News — https://vino-joy.com — Asian wine trade news: China, Hong Kong, Singapore, Thailand
+- The Drinks Business Asia — https://www.thedrinksbusiness.com — Asia edition of db
+- South China Morning Post (food & drink) — https://www.scmp.com — regional consumer and market stories
+
+## General & business press
+- San Francisco Chronicle wine desk — https://www.sfchronicle.com/food/wine — California industry (often paywalled)
+- LSA Conso — https://www.lsa-conso.fr — French retail trade, wine aisle and distribution
+- Search the wine coverage of the Financial Times, Bloomberg, Les Echos and Le Figaro Vin for market stories
+
+## Reports & data releases
+- Ciatti (monthly global bulk market report), Insee (French agricultural accounts), Wine Market Council, Bordeaux Index / LiveTrade, L.E.K. consumer surveys — search by name for anything new this week
+
 ## Press releases
 - GlobeNewswire, PR Newswire, Business Wire — search "wine" for the last few days
