@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Drink Different</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%237b1e35%22/%3E%3C/svg%3E">
 <style>
   @font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2")}
   @font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2")}
@@ -24,13 +25,15 @@
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.55}
+  button,select,input,textarea{font:inherit;color:inherit}
   .page{max-width:1120px;margin:0 auto;padding:28px 28px 96px}
+  [hidden]{display:none !important}
 
   /* masthead */
   .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
   .brand{font-weight:600;font-size:15px;letter-spacing:.01em}
-  .nav{display:flex;align-items:center;gap:4px}
-  .nav button,.nav select{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-radius:6px;padding:8px 10px;min-height:40px;cursor:pointer}
+  .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .nav button,.nav select{font-size:14px;background:none;border:0;border-radius:6px;padding:8px 10px;min-height:40px;cursor:pointer}
   .nav select{padding-right:4px;color:var(--lees)}
   .nav button:hover:not(:disabled),.nav select:hover{background:var(--blush)}
   .nav button:disabled{color:var(--lees);opacity:.45;cursor:default}
@@ -39,29 +42,57 @@
   .lede{color:var(--lees);margin:18px 0 0;font-size:17px}
 
   /* one article */
-  .piece{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;padding:56px 0;border-top:1px solid var(--rule)}
   .pieces{margin-top:64px}
+  .piece{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;padding:56px 0;border-top:1px solid var(--rule);scroll-margin-top:12px}
   .about{position:sticky;top:28px;align-self:start}
   .source{color:var(--lees);font-size:14.5px;margin:0}
+  .source .pick{color:var(--claret);font-weight:600}
   .piece h2{font-family:var(--display);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(25px,2.4vw,31px);line-height:1.16;letter-spacing:0;margin:10px 0 16px;text-wrap:balance}
   .summary{margin:0;max-width:60ch}
   .angle{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.4;margin:18px 0 0;max-width:46ch;color:var(--claret)}
-  .links{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}
-  .links a,.links button{font:inherit;font-size:15px;color:var(--ink);background:none;border:0;padding:8px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1.5px;text-underline-offset:5px}
+  .links{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:20px}
+  .links a,.links button{font-size:15px;color:var(--ink);background:none;border:0;padding:8px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1.5px;text-underline-offset:5px}
   .links a:hover,.links button:hover{color:var(--claret);text-decoration-color:var(--claret)}
+  .tags{display:flex;gap:2px 14px;flex-wrap:wrap;margin-top:6px}
+  .tags button{font-size:14px;color:var(--lees);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer}
+  .tags button:hover{color:var(--claret)}
 
   /* the posts */
-  .posts{display:grid;gap:20px;align-content:start}
-  .post{background:var(--blush);border-radius:10px;padding:18px 20px 22px}
-  .post header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .posts{display:grid;gap:16px;align-content:start}
+  .styles{display:flex;gap:18px;font-size:14.5px}
+  .styles button{background:none;border:0;padding:6px 0;min-height:36px;color:var(--lees);cursor:pointer;border-bottom:1.5px solid transparent}
+  .styles button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+  .styles button:hover{color:var(--claret)}
+  .post{background:var(--blush);border-radius:10px;padding:18px 20px 12px}
+  .post header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
   .post h3{font-size:14.5px;font-weight:600;margin:0}
-  .copy{font:inherit;font-size:14px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:8px 16px;min-height:38px;min-width:96px;cursor:pointer;transition:background-color .15s}
+  .copy{font-size:14px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:8px 16px;min-height:38px;min-width:96px;cursor:pointer;transition:background-color .15s}
   .copy:hover{background:var(--claret)}
   .copy.done{background:var(--bottle)}
-  .post pre{font:inherit;font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-width:58ch}
+  .post textarea{display:block;width:calc(100% + 12px);font-size:16px;line-height:1.55;background:transparent;border:0;border-radius:6px;padding:4px 6px;margin:0 -6px;resize:none;overflow:hidden}
+  .post textarea:hover{background:rgba(255,255,255,.55)}
+  .post textarea:focus{background:#fff;outline:2px solid var(--claret);outline-offset:0}
+  .tools{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;flex-wrap:wrap;margin-top:6px;font-size:13.5px;color:var(--lees)}
+  .tools div{display:flex;align-items:center;gap:14px}
+  .tools button{font-size:13.5px;background:none;border:0;padding:6px 0;min-height:36px;color:var(--lees);cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+  .tools button:hover{color:var(--claret)}
+
+  /* search */
+  .find{margin-top:40px}
+  .find .row{display:flex;gap:12px;flex-wrap:wrap}
+  .find input,.find select{font-size:16px;background:#fff;border:1.5px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:46px}
+  .find input{flex:1 1 280px;min-width:0}
+  .find select{flex:0 1 auto;max-width:100%}
+  .find input:focus,.find select:focus{outline:2px solid var(--claret);outline-offset:1px;border-color:transparent}
+  .results{list-style:none;margin:28px 0 0;padding:0}
+  .results li{border-top:1px solid var(--rule)}
+  .results button{display:block;width:100%;text-align:left;background:none;border:0;padding:18px 0;cursor:pointer}
+  .results button:hover .rt{color:var(--claret)}
+  .rm{display:block;color:var(--lees);font-size:14px}
+  .rt{display:block;font-family:var(--display);font-optical-sizing:none;font-variation-settings:"opsz" 12;font-weight:500;font-size:22px;line-height:1.2;margin-top:4px}
 
   .note{color:var(--lees);font-size:14.5px;margin:0;padding-top:28px;border-top:1px solid var(--rule);max-width:60ch}
-  .empty{color:var(--lees);padding:56px 0;font-size:17px;max-width:50ch}
+  .empty{color:var(--lees);padding:40px 0;font-size:17px;max-width:50ch;margin:0}
 
   :focus-visible{outline:2px solid var(--claret);outline-offset:3px}
 
@@ -69,7 +100,7 @@
     .page{padding:20px 20px 72px}
     .date{margin-top:40px}
     .pieces{margin-top:44px}
-    .piece{grid-template-columns:minmax(0,1fr);gap:28px;padding:40px 0}
+    .piece{grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 0}
     .about{position:static}
   }
   @media (prefers-reduced-motion:reduce){.copy{transition:none}}
@@ -83,11 +114,22 @@
       <button id="older" type="button">Earlier</button>
       <button id="newer" type="button">Later</button>
       <select id="pick" aria-label="Go to a date"></select>
+      <button id="search" type="button">Search</button>
     </nav>
   </div>
 
   <h1 class="date" id="date" aria-live="polite">&nbsp;</h1>
   <p class="lede" id="lede">&nbsp;</p>
+
+  <section class="find" id="find" hidden aria-label="Search past editions">
+    <div class="row">
+      <input id="q" type="search" placeholder="Search titles and summaries" aria-label="Search titles and summaries" autocomplete="off">
+      <select id="fTag" aria-label="Topic"></select>
+      <select id="fSource" aria-label="Source"></select>
+      <select id="fLang" aria-label="Language"><option value="">Any language</option><option value="en">English</option><option value="fr">French</option></select>
+    </div>
+    <ul class="results" id="results"></ul>
+  </section>
 
   <main class="pieces" id="main"></main>
 
@@ -95,79 +137,215 @@
 </div>
 <script>
 (function(){
-  var dates = [], pos = 0;
-  var main = document.getElementById('main'), elDate = document.getElementById('date'), elLede = document.getElementById('lede');
-  var older = document.getElementById('older'), newer = document.getElementById('newer'), pick = document.getElementById('pick');
+  var dates = [], pos = 0, archive = null, searching = false, pendingUrl = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var main = $('main'), elDate = $('date'), elLede = $('lede'), find = $('find'), results = $('results');
+  var older = $('older'), newer = $('newer'), pick = $('pick'), searchBtn = $('search');
+  var q = $('q'), fTag = $('fTag'), fSource = $('fSource'), fLang = $('fLang');
   var NUM = ['No','One','Two','Three','Four','Five','Six','Seven','Eight'];
+  var growers = [];
 
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function btn(cls, text){ var b = el('button', cls, text); b.type = 'button'; return b; }
   function d(s){ var p = s.split('-'); return new Date(Date.UTC(+p[0], p[1]-1, +p[2])); }
   function fmt(s, o){ o.timeZone = 'UTC'; return d(s).toLocaleDateString('en-GB', o); }
   function safeUrl(u){ return /^https?:\/\//i.test(u || '') ? u : '#'; }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function put(k, v){ try{ if(v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+  function getJSON(u){ return fetch(u, {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
 
-  function copy(text, btn, idle, done){
-    function ok(){ btn.textContent = done; btn.classList.add('done'); setTimeout(function(){ btn.textContent = idle; btn.classList.remove('done'); }, 1600); }
-    function fallback(){ var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly',''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ btn.textContent = 'Select and copy'; } document.body.removeChild(t); }
+  function copy(text, b, idle, done){
+    function ok(){ b.textContent = done; b.classList.add('done'); setTimeout(function(){ b.textContent = idle; b.classList.remove('done'); }, 1600); }
+    function fallback(){ var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly',''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ b.textContent = 'Select and copy'; } document.body.removeChild(t); }
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
   }
-  function post(name, text){
-    var box = el('section','post'), head = el('header');
+
+  /* One editable post. v = {natural:{text,hooks}, punchy:{text,hooks}} */
+  function post(name, v, keyBase){
+    var style = 'natural', idx = {natural:0, punchy:0};
+    var box = el('section','post'), head = el('header'), ta = el('textarea');
+    ta.rows = 1; ta.spellcheck = true; ta.setAttribute('aria-label', name + ' post, editable');
     head.appendChild(el('h3', null, name));
-    var b = el('button','copy','Copy post'); b.type = 'button';
-    b.addEventListener('click', function(){ copy(text, b, 'Copy post', 'Copied'); });
-    head.appendChild(b); box.appendChild(head); box.appendChild(el('pre', null, text));
-    return box;
+    var cp = btn('copy','Copy post'); cp.addEventListener('click', function(){ copy(ta.value, cp, 'Copy post', 'Copied'); });
+    head.appendChild(cp); box.appendChild(head); box.appendChild(ta);
+
+    var tools = el('div','tools'), left = el('div'), right = el('div');
+    var alt = btn(null,'Try another opening'), altNote = el('span'), count = el('span'), reset = btn(null,'Undo my edits');
+    left.appendChild(alt); left.appendChild(altNote); right.appendChild(reset); right.appendChild(count);
+    tools.appendChild(left); tools.appendChild(right); box.appendChild(tools);
+
+    function cur(){ return v[style] && v[style].text ? v[style] : v.natural; }
+    function openings(){ var c = cur(); return [c.text.split('\n\n')[0]].concat(c.hooks || []); }
+    function key(){ return keyBase + '|' + style; }
+    function grow(){ ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
+    function refresh(){
+      var n = openings().length;
+      alt.hidden = n < 2; altNote.hidden = n < 2 || idx[style] === 0;
+      altNote.textContent = 'Opening ' + (idx[style] + 1) + ' of ' + n;
+      count.textContent = ta.value.length.toLocaleString('en-GB') + ' characters';
+      reset.hidden = ta.value === cur().text;
+      grow();
+    }
+    function load(){ var saved = get(key()); ta.value = saved != null ? saved : cur().text; if(saved == null) idx[style] = 0; refresh(); }
+    function save(){ put(key(), ta.value === cur().text ? null : ta.value); }
+
+    ta.addEventListener('input', function(){ save(); refresh(); });
+    alt.addEventListener('click', function(){
+      var o = openings(); idx[style] = (idx[style] + 1) % o.length;
+      var cut = ta.value.indexOf('\n\n');
+      ta.value = o[idx[style]] + (cut >= 0 ? ta.value.slice(cut) : '');
+      save(); refresh();
+    });
+    reset.addEventListener('click', function(){ put(key(), null); idx[style] = 0; ta.value = cur().text; refresh(); });
+
+    growers.push(grow);
+    return {node: box, setStyle: function(s){ style = s; load(); }, init: load};
   }
+
   function sourceLine(a){
+    var p = el('p','source');
+    if(a.pick){ p.appendChild(el('span','pick',"Today's pick")); p.appendChild(document.createTextNode('. ')); }
     var when = a.published ? fmt(a.published, {day:'numeric', month:'long'}) : '';
     var s = (a.type === 'press release' ? 'Press release from ' : '') + (a.source || '');
     if(when) s += ', ' + when;
     if(a.language === 'fr') s += ', in French';
-    return s;
+    p.appendChild(document.createTextNode(s));
+    return p;
   }
+
   function render(ed){
-    var list = ed.articles || [];
+    var list = (ed.articles || []).slice().sort(function(a, b){ return (b.pick ? 1 : 0) - (a.pick ? 1 : 0); });
+    growers = [];
     elDate.textContent = fmt(ed.date, {day:'numeric', month:'long', year:'numeric'});
     document.title = 'Drink Different, ' + fmt(ed.date, {day:'numeric', month:'long'});
     elLede.textContent = fmt(ed.date, {weekday:'long'}) + '. ' + (NUM[list.length] || list.length) + (list.length === 1 ? ' piece' : ' pieces') + ' to post about.';
     main.textContent = '';
     list.forEach(function(a){
       var piece = el('article','piece'), about = el('div','about'), posts = el('div','posts');
-      about.appendChild(el('p','source', sourceLine(a)));
+      piece.dataset.url = a.url || '';
+      about.appendChild(sourceLine(a));
       about.appendChild(el('h2', null, a.title));
       about.appendChild(el('p','summary', a.summary));
       if(a.angle) about.appendChild(el('p','angle', a.angle));
+
       var links = el('div','links'), read = el('a', null, 'Read the piece');
       read.href = safeUrl(a.url); read.target = '_blank'; read.rel = 'noopener noreferrer';
-      var cl = el('button', null, 'Copy link'); cl.type = 'button';
-      cl.addEventListener('click', function(){ copy(a.url, cl, 'Copy link', 'Link copied'); });
-      links.appendChild(read); links.appendChild(cl); about.appendChild(links);
-      posts.appendChild(post('MrCru page', a.company_post || ''));
-      posts.appendChild(post('Personal repost', a.personal_post || ''));
+      var cl = btn(null,'Copy link'); cl.addEventListener('click', function(){ copy(a.url, cl, 'Copy link', 'Link copied'); });
+      var li = el('a', null, 'Share on LinkedIn');
+      li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(safeUrl(a.url)); li.target = '_blank'; li.rel = 'noopener noreferrer';
+      li.title = 'Opens LinkedIn with the link filled in. Paste the copied post there.';
+      links.appendChild(read); links.appendChild(cl); links.appendChild(li); about.appendChild(links);
+
+      if(a.tags && a.tags.length){
+        var tags = el('div','tags'); tags.setAttribute('aria-label','Topics');
+        a.tags.forEach(function(t){ var b = btn(null, t); b.title = 'Find other pieces about ' + t; b.addEventListener('click', function(){ openSearch(t); }); tags.appendChild(b); });
+        about.appendChild(tags);
+      }
+
+      var base = 'dd|' + ed.date + '|' + (a.url || a.title);
+      var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}}, base + '|c');
+      var pe = post('Personal repost', {natural:{text:a.personal_post || ''}, punchy:{text:a.personal_post_punchy}}, base + '|p');
+      var begin;
+
+      if(a.company_post_punchy || a.personal_post_punchy){
+        var sw = el('div','styles'); sw.setAttribute('role','group'); sw.setAttribute('aria-label','Writing style');
+        var bn = btn(null,'Natural'), bp = btn(null,'Punchy');
+        var set = function(s, remember){ bn.setAttribute('aria-pressed', s === 'natural'); bp.setAttribute('aria-pressed', s === 'punchy'); co.setStyle(s); pe.setStyle(s); if(remember) put('dd|style', s); };
+        bn.addEventListener('click', function(){ set('natural', true); }); bp.addEventListener('click', function(){ set('punchy', true); });
+        sw.appendChild(bn); sw.appendChild(bp); posts.appendChild(sw);
+        begin = function(){ set(get('dd|style') === 'punchy' ? 'punchy' : 'natural', false); };
+      } else {
+        begin = function(){ co.init(); pe.init(); };
+      }
+      posts.appendChild(co.node); posts.appendChild(pe.node);
       piece.appendChild(about); piece.appendChild(posts); main.appendChild(piece);
+      begin();
     });
     older.disabled = pos >= dates.length - 1; newer.disabled = pos <= 0; pick.value = dates[pos];
+    if(pendingUrl){
+      var target = null; main.querySelectorAll('.piece').forEach(function(p){ if(p.dataset.url === pendingUrl) target = p; });
+      pendingUrl = null; if(target) target.scrollIntoView({block:'start'});
+    }
   }
+  function regrow(){ growers.forEach(function(g){ g(); }); }
+  window.addEventListener('resize', regrow);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(regrow);
+
   function message(text){ main.textContent = ''; main.appendChild(el('p','empty', text)); }
   function show(i){
-    pos = i;
+    pos = i; setSearching(false);
+    try{ history.replaceState(null, '', '#' + dates[i]); }catch(e){}
     if(window.__PREVIEW__){ render(window.__PREVIEW__); return; }
-    fetch('data/' + dates[i] + '.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(render)
+    getJSON('data/' + dates[i] + '.json').then(render)
       .catch(function(){ message('This edition did not load. Check your connection and reload the page.'); });
   }
+
+  /* search across editions */
+  function setSearching(on){
+    searching = on; find.hidden = !on; main.hidden = on;
+    searchBtn.textContent = on ? 'Close search' : 'Search';
+    older.hidden = newer.hidden = on; pick.hidden = on || dates.length < 2;
+    if(on){ elDate.textContent = 'Search'; document.title = 'Drink Different, search'; }
+  }
+  function loadArchive(){
+    if(archive) return Promise.resolve(archive);
+    var flat = function(ed){ return (ed.articles || []).map(function(a){ return {date:ed.date, title:a.title, source:a.source, url:a.url, language:a.language, tags:a.tags || [], summary:a.summary, angle:a.angle}; }); };
+    var p = window.__PREVIEW__ ? Promise.resolve(flat(window.__PREVIEW__))
+      : getJSON('data/archive.json').catch(function(){ return Promise.all(dates.map(function(s){ return getJSON('data/' + s + '.json').catch(function(){ return {articles:[]}; }); })).then(function(all){ return [].concat.apply([], all.map(flat)); }); });
+    return p.then(function(a){ a.forEach(function(x){ x.tags = x.tags || []; }); archive = a; return a; });
+  }
+  function fill(sel, first, values){
+    var keep = sel.value; sel.textContent = '';
+    [['', first]].concat(values.map(function(x){ return [x, x]; })).forEach(function(o){ var op = el('option', null, o[1]); op.value = o[0]; sel.appendChild(op); });
+    sel.value = keep;
+  }
+  function uniq(list){ var seen = {}; return list.filter(function(x){ if(!x || seen[x]) return false; seen[x] = 1; return true; }).sort(); }
+  function runSearch(){
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), tag = fTag.value, src = fSource.value, lang = fLang.value;
+    var hits = (archive || []).filter(function(a){
+      if(tag && a.tags.indexOf(tag) < 0) return false;
+      if(src && a.source !== src) return false;
+      if(lang && a.language !== lang) return false;
+      var hay = [a.title, a.summary, a.angle, a.source, a.tags.join(' ')].join(' ').toLowerCase();
+      return words.every(function(w){ return hay.indexOf(w) >= 0; });
+    }).sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    var total = (archive || []).length;
+    elLede.textContent = hits.length === total ? total + (total === 1 ? ' piece' : ' pieces') + ' across ' + dates.length + (dates.length === 1 ? ' edition.' : ' editions.') : hits.length + ' of ' + total + ' pieces match.';
+    results.textContent = '';
+    if(!hits.length){ var li0 = el('li'); li0.appendChild(el('p','empty','Nothing matches. Try fewer words or clear a filter.')); results.appendChild(li0); return; }
+    hits.slice(0, 200).forEach(function(a){
+      var li = el('li'), b = btn();
+      b.appendChild(el('span','rm', fmt(a.date, {day:'numeric', month:'long', year:'numeric'}) + ', ' + a.source + (a.tags.length ? '. ' + a.tags.join(', ') : '')));
+      b.appendChild(el('span','rt', a.title));
+      b.addEventListener('click', function(){ var i = dates.indexOf(a.date); if(i < 0) return; pendingUrl = a.url; show(i); });
+      li.appendChild(b); results.appendChild(li);
+    });
+  }
+  function openSearch(tag){
+    setSearching(true); elLede.textContent = 'Loading past editions.';
+    loadArchive().then(function(a){
+      fill(fTag, 'Any topic', uniq([].concat.apply([], a.map(function(x){ return x.tags; }))));
+      fill(fSource, 'Any source', uniq(a.map(function(x){ return x.source; })));
+      if(tag != null){ q.value = ''; fSource.value = ''; fLang.value = ''; fTag.value = tag; }
+      runSearch(); window.scrollTo(0, 0); if(tag == null) q.focus();
+    }).catch(function(){ elLede.textContent = 'Past editions did not load. Check your connection and try again.'; });
+  }
+  searchBtn.addEventListener('click', function(){ if(searching) show(pos); else openSearch(null); });
+  [q, fTag, fSource, fLang].forEach(function(c){ c.addEventListener('input', runSearch); });
+
   function start(list){
     dates = list;
-    if(!dates.length){ elDate.textContent = 'Nothing yet'; elLede.textContent = ''; message('The first edition arrives at 6 in the morning, Bangkok time.'); older.disabled = newer.disabled = true; pick.hidden = true; return; }
+    if(!dates.length){ elDate.textContent = 'Nothing yet'; elLede.textContent = ''; message('The first edition arrives at 6 in the morning, Bangkok time.'); older.disabled = newer.disabled = true; pick.hidden = searchBtn.hidden = true; return; }
     dates.forEach(function(s){ var o = el('option', null, fmt(s, {day:'numeric', month:'short', year:'numeric'})); o.value = s; pick.appendChild(o); });
-    pick.hidden = dates.length < 2;
-    show(0);
+    var want = dates.indexOf((location.hash || '').slice(1));
+    show(want >= 0 ? want : 0);
   }
   older.addEventListener('click', function(){ if(pos < dates.length - 1) show(pos + 1); });
   newer.addEventListener('click', function(){ if(pos > 0) show(pos - 1); });
   pick.addEventListener('change', function(){ var i = dates.indexOf(pick.value); if(i >= 0) show(i); });
 
   if(window.__PREVIEW__){ start([window.__PREVIEW__.date]); return; }
-  fetch('data/index.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(start)
+  getJSON('data/index.json').then(start)
     .catch(function(){ elDate.textContent = 'Not loaded'; message('The list of editions did not load. Check your connection and reload the page.'); });
 })();
 </script>

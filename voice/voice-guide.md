@@ -29,6 +29,20 @@ The real posts below lean hard on formulas. The drafts should keep his stance an
 - No em dashes, no "let's be honest", no "here's the thing", no rhetorical "Surprise?".
 - After drafting, reread and ask what still sounds generated, then fix that.
 
+## Punchy version
+Each article also gets a second version of both posts, closer to how the real posts below are built. Same take, same facts, different delivery.
+- His signature shapes are welcome here: contrast, stacked short lines, lists of three, a slogan ending.
+- Shorter than the natural version: roughly 70 to 100 words for the company post, one or two lines for the personal repost.
+- Figures may sit in a bullet list.
+- It must still carry concrete specifics from the article, and it must not be the natural version with line breaks added. Write it fresh.
+- Still no em dashes, no invented figures, no health claims.
+
+## Alternative openings
+Two extra openings per company post, for each version. The first line decides whether anyone reads on, so each opening should try a different way in: a number, a question, a plain statement of what happened, a provocation.
+- An opening replaces the post's first paragraph (everything before the first blank line) and nothing else. Read the post with each opening in place and make sure the second paragraph still follows.
+- Natural openings are one or two full sentences. Punchy openings are one or two short lines.
+- Do not repeat a figure in the opening that the next paragraph states again.
+
 ## Real posts (reference only)
 
 ### Gen Z / generations (EN)
