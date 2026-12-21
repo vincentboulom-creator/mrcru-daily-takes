@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MrCru Daily Takes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f3ede1;--card:#fbf7ee;--ink:#241d18;--ink2:#5c5046;--wine:#7a1f2b;--wine2:#5a141d;--gold:#96753f;--line:#d8cdb8;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:17px;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+  header{padding:34px 0 14px;border-bottom:1px solid var(--line)}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30px;margin:0;line-height:1.1}
+  h1 b{color:var(--wine);font-weight:600}
+  .sub{color:var(--ink2);font-style:italic;font-size:15px;margin-top:6px}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 6px}
+  .date{font-family:'Fraunces',Georgia,serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .navbtns{display:flex;gap:8px}
+  button{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:14px;cursor:pointer;border-radius:3px;padding:8px 14px;min-height:40px}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+  .ghost:hover:not(:disabled){border-color:var(--wine);color:var(--wine)}
+  .ghost:disabled{opacity:.4;cursor:default}
+  .solid{background:var(--wine);border:1px solid var(--wine);color:#f7f1e6}
+  .solid:hover{background:var(--wine2)}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+  article{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin-top:22px}
+  .meta{font-size:13.5px;color:var(--ink2);letter-spacing:.03em}
+  .meta .tag{border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin-left:6px;font-size:12px}
+  h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:21px;line-height:1.25;margin:6px 0 8px}
+  h2 a{color:var(--ink);text-decoration:none}
+  h2 a:hover{color:var(--wine);text-decoration:underline}
+  .summary{margin:0 0 8px}
+  .angle{margin:0 0 4px;color:var(--ink2);font-style:italic}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+  .post{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+  .posthead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  h3{font-family:'Fraunces',Georgia,serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);margin:0;font-weight:600}
+  pre{white-space:pre-wrap;word-wrap:break-word;font-family:inherit;font-size:16.5px;margin:0;background:#fff;border:1px solid var(--line);border-radius:3px;padding:14px}
+  .empty{padding:40px 0;color:var(--ink2);font-style:italic}
+  footer{margin-top:34px;color:var(--ink2);font-size:13.5px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mr<b>Cru</b> Daily Takes</h1>
+    <div class="sub">Fresh wine articles every morning, with posts ready to paste.</div>
+  </header>
+  <nav>
+    <div class="date" id="date" aria-live="polite"></div>
+    <div class="navbtns">
+      <button class="ghost" id="older" aria-label="Older edition">← Older</button>
+      <button class="ghost" id="newer" aria-label="Newer edition">Newer →</button>
+    </div>
+  </nav>
+  <main id="main"><div class="empty">Loading…</div></main>
+  <footer>Drafts are AI-written starting points. Read the article and check the figures before posting.</footer>
+</div>
+<script>
+(function(){
+  var dates = [], pos = 0, main = document.getElementById('main');
+  var elDate = document.getElementById('date'), older = document.getElementById('older'), newer = document.getElementById('newer');
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function fmt(d){ var p = d.split('-'); return new Date(Date.UTC(+p[0], p[1]-1, +p[2])).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}); }
+  function safeUrl(u){ return /^https?:\/\//i.test(u || '') ? u : '#'; }
+
+  function copyBtn(label, text, cls){
+    var b = el('button', cls || 'ghost', label);
+    b.addEventListener('click', function(){
+      var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = label; }, 1500); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+      function fallback(){ var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(t); }
+    });
+    return b;
+  }
+  function postBlock(title, text){
+    var d = el('div','post'), h = el('div','posthead');
+    h.appendChild(el('h3', null, title)); h.appendChild(copyBtn('Copy post', text, 'solid'));
+    d.appendChild(h); d.appendChild(el('pre', null, text)); return d;
+  }
+  function render(ed){
+    main.textContent = '';
+    elDate.textContent = fmt(ed.date);
+    (ed.articles || []).forEach(function(a){
+      var art = el('article');
+      var meta = el('div','meta', (a.source || '') + (a.published ? ' · ' + fmt(a.published).replace(/^\w+ /,'') : ''));
+      if(a.type && a.type !== 'article') meta.appendChild(el('span','tag', a.type));
+      if(a.language) meta.appendChild(el('span','tag', a.language.toUpperCase()));
+      if(a.paywalled) meta.appendChild(el('span','tag','paywall'));
+      art.appendChild(meta);
+      var h2 = el('h2'), link = el('a', null, a.title); link.href = safeUrl(a.url); link.target = '_blank'; link.rel = 'noopener noreferrer';
+      h2.appendChild(link); art.appendChild(h2);
+      art.appendChild(el('p','summary', a.summary));
+      if(a.angle) art.appendChild(el('p','angle','Angle: ' + a.angle));
+      var row = el('div','row'); row.appendChild(copyBtn('Copy article link', a.url)); art.appendChild(row);
+      art.appendChild(postBlock('MrCru page', a.company_post || ''));
+      art.appendChild(postBlock('Personal repost', a.personal_post || ''));
+      main.appendChild(art);
+    });
+    older.disabled = pos >= dates.length - 1; newer.disabled = pos <= 0;
+  }
+  function show(i){
+    pos = i;
+    if(window.__PREVIEW__){ render(window.__PREVIEW__); return; }
+    fetch('data/' + dates[i] + '.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(render)
+      .catch(function(){ main.textContent = ''; main.appendChild(el('div','empty','This edition could not be loaded.')); });
+  }
+  older.addEventListener('click', function(){ if(pos < dates.length - 1) show(pos + 1); });
+  newer.addEventListener('click', function(){ if(pos > 0) show(pos - 1); });
+
+  if(window.__PREVIEW__){ dates = [window.__PREVIEW__.date]; show(0); return; }
+  fetch('data/index.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    dates = d; if(!dates.length){ main.textContent = ''; main.appendChild(el('div','empty','No editions yet. The first one arrives tomorrow morning.')); older.disabled = newer.disabled = true; return; }
+    show(0);
+  }).catch(function(){ main.textContent = ''; main.appendChild(el('div','empty','Could not load editions.')); });
+})();
+</script>
+</body>
+</html>

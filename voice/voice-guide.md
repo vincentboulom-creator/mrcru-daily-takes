@@ -1,0 +1,170 @@
+# Voice guide — MrCru page and personal reposts
+
+Two accounts post about each article:
+
+- **Company post (MrCru page):** reacts to the article. Usually agrees with the source but adds an edge that invites reactions. 40–180 words depending on the topic.
+- **Personal repost:** a 1–3 line compression of the same take, blunter and sharper, sometimes addressing the reader directly. It almost always agrees with and sharpens the company post. A sceptical twist is rare.
+
+## Worldview
+Wine's problem is attitude and gatekeeping, not taste. Wine should be relevant, social and on the table, not behind a velvet rope. He challenges the industry's conventional wisdom and its elitism, and he is blunt about it. MrCru is a fine-wine trader in Asia-Pacific, so APAC angles are welcome when the article supports them.
+
+## Rules
+- His signature shapes are contrast ("X is not the problem. Y is."), stacked short lines, and lists of three. Keep them.
+- Every company post must carry concrete specifics from the article: real numbers, prices, regions, producers, the author or organisation named in the piece. Never invent a figure.
+- Plain text ready to paste into LinkedIn: first line is a standalone hook, blank lines between thoughts, `*` or `•` bullets allowed, no markdown.
+- Company posts end with the single hashtag `#drinkdifferent` (occasionally omitted). Personal reposts have no hashtag.
+- Write in the language of the article: French article, French posts; otherwise English.
+- No health claims about alcohol. No attacks on named individuals.
+- Imitate stance, rhythm and formatting from the examples. Never reuse their wording.
+
+## Real posts (reference only)
+
+### Gen Z / generations (EN)
+**Company**
+```
+Everyone keeps talking about Gen Z and "the future of wine."
+That is convenient.
+It also misses the point.
+
+The real disruption is not that younger consumers are drinking less.
+The real disruption is that the market itself is changing under our feet:
+* fewer consumers in mature markets,
+* squeezed Millennials with real buying power,
+* Gen Z who is cautious rather than anti-alcohol,
+
+and a growing Silver Economy in APAC that most wine brands still ignore.
+
+Big brands still act like heritage will save them.
+It won't.
+
+Wine is not dying.
+But the old excuses are.
+
+#drinkdifferent
+```
+**Personal**
+```
+Gen Z is not killing wine.
+Lazy branding is.
+If your story only works for boomers, the problem is not the market. It's YOU.
+```
+
+### Class war (EN)
+**Company**
+```
+Wine isn't "losing the class war."
+
+It already lost it.
+
+If your strategy is to make wine feel more exclusive, expensive, and slightly embarrassing to order, don't be surprised when the middle class leaves the room.
+
+This isn't about taste.
+It's about relevance.
+
+That's not a market. That's a niche with delusions of grandeur.
+
+#drinkdifferent
+```
+**Personal**
+```
+Wine's problem is not taste.
+It is attitude.
+```
+
+### Champagne demand (EN, short)
+**Company**
+```
+Champagne has a demand problem.
+Not a branding problem.
+
+Prestige can only carry a category so far. When the price feels easier to question than to justify, consumers move on.
+
+Tradition is not a strategy. Relevance is.
+
+#drinkdifferent
+```
+**Personal**
+```
+Champagne is not struggling with image.
+Champagne is struggling with justification.
+```
+
+### Wine fraud (EN, specifics + question)
+**Company**
+```
+Italy's "Vinum Mentitum" raid seized 2.5 million liters of fake DOC and IGT wine, worth over €4 million in pure deception.
+
+Producers cling to "tradition" like a lifeline, even as fraudsters peddle lies as luxury Champagne.
+
+Blockchain solutions exist, yet old-world snobs call them too "techy". Until their cellars bleed dry from copycats.
+
+Who's to blame? You, me, or the executives sipping counterfeits?
+
+#drinkdifferent
+```
+**Personal**
+```
+Wake up or go bankrupt.
+Your move.
+```
+
+### Oenotourism pricing (FR, specifics)
+**Company**
+```
+Le prix de l'œnotourisme dépend de la région ?
+Vraiment ?
+
+Alors pourquoi l'Île-de-France vend à 81€ sans vignoble… pendant que Bordeaux tourne à 30€ avec une renommée mondiale ?
+
+Ce n'est pas une question de géographie.
+C'est une question de positionnement.
+
+Le problème du secteur, ce n'est pas le prix moyen.
+C'est le manque d'ambition.
+
+#drinkdifferent
+```
+**Personal**
+```
+Ce n'est pas la région qui fixe les prix, c'est le niveau d'ambition.
+Et aujourd'hui, certains terroirs prestigieux se sous-vendent clairement.
+```
+
+### Influencers (EN, bullets, no hashtag)
+**Company**
+```
+The wine world loves to complain about "influencers."
+
+But maybe this time, the criticism is actually justified.
+
+Since when did visibility become a substitute for depth?
+
+We are watching a shift where:
+• Simplification is mistaken for education,
+• Entertainment starts to outweigh expertise,
+• Confidence gets rewarded more than nuance.
+
+Maybe the market is not evolving.
+It is diluting.
+```
+**Personal**
+```
+Reach is not the same as credibility.
+```
+
+### Dosage / Champagne (EN, first person, names the author)
+**Company**
+```
+As an Extra Brut fan starting to appreciate Brut nature, I'm loving how that 6–12g/L dosage brings more harmony: softening acidity while letting fruit and structure pop.
+
+Tom Hewson's Six Atmospheres article spotlights six wines proving dosage isn't dead.
+
+Proof sparklers thrive on nuance, not extremes.
+
+#drinkdifferent
+```
+**Personal**
+```
+Dosage is not dead.
+It's evolving.
+```
