@@ -75,5 +75,85 @@
   "summary": "Zonin 1821 has earmarked five estates for sale, from Sicily to Chianti Classico, to cut debt of about €145 million. Revenue fell 10.2% to €188 million in 2025, and about 84% of sales come from exports, with the US and UK alone at 59%.",
   "angle": "Estates across five regions looked like strength. With 59% of revenue in two export markets, it was concentration wearing a diversified label.",
   "pick": false
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Fine wine market in 2026: Price indices creep upwards",
+  "source": "Decanter",
+  "url": "https://www.decanter.com/wine/fine-wine-market-in-2026-price-indices-creep-upwards/",
+  "published": "2026-12-17",
+  "language": "en",
+  "tags": [
+   "Fine wine market",
+   "Asia-Pacific",
+   "Generations"
+  ],
+  "summary": "Chris Mercer's year-end Market Watch for Decanter reports small gains: Bordeaux Index has key regions up 3% on average in the ten months to 31 October and the Liv-ex 1000 up 1.1%, still nearly 13% down over five years. Auctions look stronger, including Christie's HK$50.2m Henry Tang sale in Hong Kong where nearly 70% of the Millennial and Gen Z buyers were new.",
+  "angle": "The indices barely moved; the real signal is who showed up to buy in Hong Kong.",
+  "pick": true
+ },
+ {
+  "date": "2026-12-23",
+  "title": "À Bordeaux, des \"prix d'orientation\" pour aider un vignoble toujours en crise",
+  "source": "Boursorama (AFP)",
+  "url": "https://boursorama.com/actualite-economique/actualites/a-bordeaux-des-prix-d-orientation-pour-aider-un-vignoble-toujours-en-crise-ff90e2a660579ceb5520c0148590fc64",
+  "published": "2026-12-21",
+  "language": "fr",
+  "tags": [
+   "Bordeaux",
+   "Pricing",
+   "France"
+  ],
+  "summary": "Selon l'AFP, le CIVB a publié un « prix d'orientation » facultatif de 1 100 euros le tonneau (2 000 euros en bio) alors que le vrac rouge peut se vendre à perte autour de 800 euros et que la filière compte un record de 136 procédures collectives en 2026. Des vignerons jugent l'effet nul et un économiste parle d'un « problème d'adaptation à la demande ».",
+  "angle": "Afficher un prix ne crée pas un acheteur : le sujet de Bordeaux reste la demande, pas le tarif.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Wine Faces Deeper Declines While Year-End Celebrations Offer Opportunities for Renewed Momentum – NielsenIQ",
+  "source": "Wine Industry Advisor",
+  "url": "https://wineindustryadvisor.com/2026/12/22/wine-faces-deeper-declines-while-year-end-celebrations-offer-opportunities/",
+  "published": "2026-12-22",
+  "language": "en",
+  "tags": [
+   "United States",
+   "Consumption",
+   "Retail"
+  ],
+  "summary": "NielsenIQ's latest four-week US retail data shows wine dollar sales down 5.5% and case volume down 6.4%, with 57% of the losses attributed to consumer demand and 34% to distribution. Non-alcoholic wine grew 20.5% in dollars, and LaMarca and Josh Cellars were among the few big brands still growing.",
+  "angle": "Most of the loss is people choosing something else, and the brands still growing are the ones that are easy to say yes to.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Asia Wine & Spirits: Five Market Signals",
+  "source": "Wine to Asia (Jean-Charles Letellier)",
+  "url": "https://jeancharles.substack.com/p/asia-wine-and-spirits-five-market-895",
+  "published": "2026-12-16",
+  "language": "en",
+  "tags": [
+   "Asia-Pacific",
+   "China",
+   "Distribution"
+  ],
+  "summary": "Jean-Charles Letellier's weekly briefing notes that China imported 24.9 million litres of Chilean wine in the first nine months of 2026, down 44.2%, while Australian volumes rose 23.9%, and that Korean retailers Hyundai Department Store and Shinsegae are commissioning exclusive cuvées from Montes and Château Talbot.",
+  "angle": "In Asia the first order is the easy part; the producers who last are the ones who build with the buyer and stay after the sale.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-23",
+  "title": "The New Rules of Wine Value",
+  "source": "Good + Tasty (Kathleen Willcox)",
+  "url": "https://kathleenwillcox.substack.com/p/the-new-rules-of-wine-value",
+  "published": "2026-12-17",
+  "language": "en",
+  "tags": [
+   "Pricing",
+   "United States",
+   "Marketing"
+  ],
+  "summary": "Kathleen Willcox argues that wine value now sits at two ends: extreme bargains, such as Cameron Hughes selling négociant wines at roughly 70% below the original brand's price amid about 27 million gallons of unsold California bulk wine, and personal estate experiences like Peterson Winery, with $18 to $60 bottles and a refundable $20 tasting.",
+  "angle": "The bargain and the real place both make sense; it is the mid-priced bottle with an uncheckable story that is exposed.",
+  "pick": false
  }
 ]
