@@ -13,7 +13,7 @@ A fresh set of wine articles every morning, each with a ready-to-paste LinkedIn 
 - Shows each day's edition at https://drinkdifferent.today, pick of the day first.
 - Every post can be edited before copying; edits are kept in the reader's browser only.
 - A Natural / Punchy switch per article, and "Try another opening" on the company post, and "Try another version" on the personal repost (three options each).
-- "Share on LinkedIn" opens LinkedIn with the article link filled in.
+- "Post on LinkedIn" on the MrCru post opens LinkedIn's composer pre-filled with the text in the box plus the article link (and copies it as a fallback). He switches the author to the MrCru page in the composer.
 - Topics on each article and a search across all past editions (`data/archive.json`).
 
 - A small strip under the date: fine-wine market snapshot (`data/market.json`), upcoming trade dates (`data/calendar.json`) and an "on this day" line.

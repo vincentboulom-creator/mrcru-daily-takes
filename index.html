@@ -64,9 +64,13 @@
   .styles button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
   .styles button:hover{color:var(--claret)}
   .post{background:var(--blush);border-radius:10px;padding:18px 20px 12px}
-  .post header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+  .post header{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
   .post h3{font-size:14.5px;font-weight:600;margin:0}
   .copy{font-size:14px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:8px 16px;min-height:38px;min-width:96px;cursor:pointer;transition:background-color .15s}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .share{font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:6.5px 14px;min-height:38px;cursor:pointer}
+  .share:hover{color:var(--claret);border-color:var(--claret)}
+  .share.done{color:var(--bottle);border-color:var(--bottle)}
   .copy:hover{background:var(--claret)}
   .copy.done{background:var(--bottle)}
   .post textarea{display:block;width:calc(100% + 12px);font-size:16px;line-height:1.55;background:transparent;border:0;border-radius:6px;padding:4px 6px;margin:0 -6px;resize:none;overflow:hidden}
@@ -187,13 +191,24 @@
   }
 
   /* One editable post. v = {natural:{text,hooks}, punchy:{text,hooks}} */
-  function post(name, v, keyBase, whole){
+  function post(name, v, keyBase, whole, link){
     var style = 'natural', idx = {natural:0, punchy:0};
     var box = el('section','post'), head = el('header'), ta = el('textarea');
     ta.rows = 1; ta.spellcheck = true; ta.setAttribute('aria-label', name + ' post, editable');
     head.appendChild(el('h3', null, name));
     var cp = btn('copy','Copy post'); cp.addEventListener('click', function(){ copy(ta.value, cp, 'Copy post', 'Copied'); });
-    head.appendChild(cp); box.appendChild(head); box.appendChild(ta);
+    var acts = el('div','acts');
+    if(link){
+      var sh = btn('share','Post on LinkedIn');
+      sh.title = 'Opens LinkedIn with this text and the article link filled in. The text is also copied, in case you need to paste it.';
+      sh.addEventListener('click', function(){
+        var text = ta.value.replace(/\s+$/, '') + '\n\n' + link;
+        copy(text, sh, 'Post on LinkedIn', 'Opening LinkedIn');
+        window.open('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text), '_blank', 'noopener');
+      });
+      acts.appendChild(sh);
+    }
+    acts.appendChild(cp); head.appendChild(acts); box.appendChild(head); box.appendChild(ta);
 
     var tools = el('div','tools'), left = el('div'), right = el('div');
     var alt = btn(null, whole ? 'Try another version' : 'Try another opening'), altNote = el('span'), count = el('span'), reset = btn(null,'Undo my edits');
@@ -258,10 +273,7 @@
       var links = el('div','links'), read = el('a', null, 'Read the piece');
       read.href = safeUrl(a.url); read.target = '_blank'; read.rel = 'noopener noreferrer';
       var cl = btn(null,'Copy link'); cl.addEventListener('click', function(){ copy(a.url, cl, 'Copy link', 'Link copied'); });
-      var li = el('a', null, 'Share on LinkedIn');
-      li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(safeUrl(a.url)); li.target = '_blank'; li.rel = 'noopener noreferrer';
-      li.title = 'Opens LinkedIn with the link filled in. Paste the copied post there.';
-      links.appendChild(read); links.appendChild(cl); links.appendChild(li); about.appendChild(links);
+      links.appendChild(read); links.appendChild(cl); about.appendChild(links);
 
       if(a.tags && a.tags.length){
         var tags = el('div','tags'); tags.setAttribute('aria-label','Topics');
@@ -270,7 +282,7 @@
       }
 
       var base = 'dd|' + ed.date + '|' + (a.url || a.title);
-      var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}}, base + '|c');
+      var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}}, base + '|c', false, /^https?:\/\//i.test(a.url || '') ? a.url : null);
       var pe = post('Personal repost', {natural:{text:a.personal_post || '', hooks:a.personal_alts}, punchy:{text:a.personal_post_punchy, hooks:a.personal_alts_punchy}}, base + '|p', true);
       var begin, bn, bp;
 
