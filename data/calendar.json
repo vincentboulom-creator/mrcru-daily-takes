@@ -1,0 +1,58 @@
+[
+ {
+  "start": "2027-02-01",
+  "end": "2027-02-03",
+  "name": "Barcelona Wine Week",
+  "place": "Barcelona",
+  "url": "https://www.barcelonawineweek.com"
+ },
+ {
+  "start": "2027-02-15",
+  "end": "2027-02-17",
+  "name": "Wine Paris",
+  "place": "Paris",
+  "url": "https://wineparis.com/"
+ },
+ {
+  "start": "2027-03-07",
+  "end": "2027-03-09",
+  "name": "ProWein",
+  "place": "Düsseldorf",
+  "url": "https://www.prowein.com"
+ },
+ {
+  "start": "2027-03-21",
+  "end": "2027-03-24",
+  "name": "Vinitaly China",
+  "place": "Chengdu",
+  "url": "https://www.vinitaly.com/en"
+ },
+ {
+  "start": "2027-04-11",
+  "end": "2027-04-14",
+  "name": "Vinitaly",
+  "place": "Verona",
+  "url": "https://www.vinitaly.com/en"
+ },
+ {
+  "start": "2027-05-13",
+  "end": "2027-05-15",
+  "name": "Wine to Asia",
+  "place": "Shenzhen",
+  "url": "https://www.vinitaly.com/en"
+ },
+ {
+  "start": "2027-05-17",
+  "end": "2027-05-19",
+  "name": "London Wine Fair",
+  "place": "London",
+  "url": "https://www.londonwinefair.com/"
+ },
+ {
+  "start": "2027-06-08",
+  "end": "2027-06-10",
+  "name": "Vinexpo Asia",
+  "place": "Hong Kong",
+  "url": "https://www.vinexposium.com/en/our-events/"
+ }
+]

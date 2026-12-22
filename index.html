@@ -77,6 +77,21 @@
   .tools button{font-size:13.5px;background:none;border:0;padding:6px 0;min-height:36px;color:var(--lees);cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
   .tools button:hover{color:var(--claret)}
 
+  .fb{display:flex;gap:2px 14px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--lees);padding:0 2px}
+  .fb a{color:var(--lees);padding:6px 0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+  .fb a:hover{color:var(--claret)}
+
+  /* small extras under the articles */
+  .extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;padding:36px 0 40px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.5}
+  .extras h2{font-size:14.5px;font-weight:600;margin:0 0 8px}
+  .extras p{margin:0 0 6px;color:var(--ink)}
+  .extras .dim,.extras a{color:var(--lees)}
+  .extras a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+  .extras a:hover{color:var(--claret)}
+  .extras ul{list-style:none;margin:0;padding:0}
+  .extras li{display:flex;gap:12px;margin-bottom:4px}
+  .extras li span:first-child{flex:0 0 5.6em;color:var(--lees);font-variant-numeric:tabular-nums}
+
   /* search */
   .find{margin-top:40px}
   .find .row{display:flex;gap:12px;flex-wrap:wrap}
@@ -102,6 +117,7 @@
     .pieces{margin-top:44px}
     .piece{grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 0}
     .about{position:static}
+    .extras{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 0 32px}
   }
   @media (prefers-reduced-motion:reduce){.copy{transition:none}}
 </style>
@@ -133,6 +149,8 @@
 
   <main class="pieces" id="main"></main>
 
+  <aside class="extras" id="extras" hidden aria-label="Also today"></aside>
+
   <p class="note">The posts are drafts. Read the piece and check the figures before you post.</p>
 </div>
 <script>
@@ -144,6 +162,8 @@
   var q = $('q'), fTag = $('fTag'), fSource = $('fSource'), fLang = $('fLang');
   var NUM = ['No','One','Two','Three','Four','Five','Six','Seven','Eight'];
   var growers = [];
+  var FEEDBACK = 'drinkdifferent69@gmail.com';
+  var extras = $('extras'), side = null;
 
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
   function btn(cls, text){ var b = el('button', cls, text); b.type = 'button'; return b; }
@@ -245,11 +265,11 @@
       var base = 'dd|' + ed.date + '|' + (a.url || a.title);
       var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}}, base + '|c');
       var pe = post('Personal repost', {natural:{text:a.personal_post || ''}, punchy:{text:a.personal_post_punchy}}, base + '|p');
-      var begin;
+      var begin, bn, bp;
 
       if(a.company_post_punchy || a.personal_post_punchy){
         var sw = el('div','styles'); sw.setAttribute('role','group'); sw.setAttribute('aria-label','Writing style');
-        var bn = btn(null,'Natural'), bp = btn(null,'Punchy');
+        bn = btn(null,'Natural'); bp = btn(null,'Punchy');
         var set = function(s, remember){ bn.setAttribute('aria-pressed', s === 'natural'); bp.setAttribute('aria-pressed', s === 'punchy'); co.setStyle(s); pe.setStyle(s); if(remember) put('dd|style', s); };
         bn.addEventListener('click', function(){ set('natural', true); }); bp.addEventListener('click', function(){ set('punchy', true); });
         sw.appendChild(bn); sw.appendChild(bp); posts.appendChild(sw);
@@ -258,6 +278,16 @@
         begin = function(){ co.init(); pe.init(); };
       }
       posts.appendChild(co.node); posts.appendChild(pe.node);
+      var fb = el('div','fb'); fb.appendChild(el('span', null, 'How were these drafts?'));
+      ['Spot on','Too soft','Not me'].forEach(function(verdict){
+        var l = el('a', null, verdict); l.href = 'mailto:' + FEEDBACK;
+        l.addEventListener('click', function(){
+          var style = bp && bp.getAttribute('aria-pressed') === 'true' ? 'Punchy' : 'Natural';
+          l.href = 'mailto:' + FEEDBACK + '?subject=' + encodeURIComponent('Draft feedback: ' + verdict) + '&body=' + encodeURIComponent('Edition: ' + fmt(ed.date, {day:'numeric', month:'long', year:'numeric'}) + '\nPiece: ' + a.title + '\nStyle: ' + style + '\nVerdict: ' + verdict + '\n\nWhat would you change?\n');
+        });
+        fb.appendChild(l);
+      });
+      posts.appendChild(fb);
       piece.appendChild(about); piece.appendChild(posts); main.appendChild(piece);
       begin();
     });
@@ -266,6 +296,45 @@
       var target = null; main.querySelectorAll('.piece').forEach(function(p){ if(p.dataset.url === pendingUrl) target = p; });
       pendingUrl = null; if(target) target.scrollIntoView({block:'start'});
     }
+    extras.hidden = true; loadSide().then(function(){ drawExtras(ed); });
+  }
+  function span(d1, d2){
+    var a = d(d1), b = d(d2 || d1), m = {month:'short', timeZone:'UTC'};
+    var am = a.toLocaleDateString('en-GB', m), bm = b.toLocaleDateString('en-GB', m);
+    if(d1 === (d2 || d1)) return a.getUTCDate() + ' ' + am;
+    return am === bm ? a.getUTCDate() + '\u2013' + b.getUTCDate() + ' ' + am : a.getUTCDate() + ' ' + am + '\u2013' + b.getUTCDate() + ' ' + bm;
+  }
+  function col(title){ var c = el('div'); c.appendChild(el('h2', null, title)); return c; }
+  function src(url, text){ var s = el('a', null, text || 'Source'); s.href = safeUrl(url); s.target = '_blank'; s.rel = 'noopener noreferrer'; return s; }
+  function drawExtras(ed){
+    extras.textContent = '';
+    var latest = pos === 0, mk = side && side.market, cal = side && side.calendar;
+    if(latest && mk && mk.lines && mk.lines.length){
+      var c1 = col('Market');
+      c1.appendChild(el('p','dim', (mk.source || '') + ', ' + (mk.basis || '').toLowerCase() + ' to ' + fmt(mk.as_of, {day:'numeric', month:'long'})));
+      var u1 = el('ul'); mk.lines.forEach(function(r){ var li = el('li'); li.appendChild(el('span', null, r[1])); li.appendChild(el('span', null, r[0])); u1.appendChild(li); }); c1.appendChild(u1);
+      if(mk.read){ var pr = el('p', null, mk.read + ' '); pr.style.marginTop = '8px'; if(mk.url) pr.appendChild(src(mk.url)); c1.appendChild(pr); }
+      extras.appendChild(c1);
+    }
+    if(latest && cal && cal.length){
+      var next = cal.filter(function(e){ return (e.end || e.start) >= ed.date; }).sort(function(x, y){ return x.start < y.start ? -1 : 1; }).slice(0, 4);
+      if(next.length){
+        var c2 = col('Coming up'), u2 = el('ul');
+        next.forEach(function(e){ var li = el('li'); li.appendChild(el('span', null, span(e.start, e.end))); var n = el('span'); n.appendChild(e.url ? src(e.url, e.name) : document.createTextNode(e.name)); if(e.place) n.appendChild(document.createTextNode(', ' + e.place)); li.appendChild(n); u2.appendChild(li); });
+        c2.appendChild(u2); extras.appendChild(c2);
+      }
+    }
+    var o = ed.on_this_day;
+    if(o && o.text){
+      var c3 = col('On this day'), p3 = el('p', null, (o.year ? o.year + '. ' : '') + o.text + ' ');
+      if(o.url) p3.appendChild(src(o.url)); c3.appendChild(p3); extras.appendChild(c3);
+    }
+    extras.hidden = searching || !extras.childNodes.length;
+  }
+  function loadSide(){
+    if(side || window.__PREVIEW__) return Promise.resolve();
+    return Promise.all([getJSON('data/market.json').catch(function(){ return null; }), getJSON('data/calendar.json').catch(function(){ return null; })])
+      .then(function(r){ side = {market:r[0], calendar:r[1]}; });
   }
   function regrow(){ growers.forEach(function(g){ g(); }); }
   window.addEventListener('resize', regrow);
@@ -282,7 +351,7 @@
 
   /* search across editions */
   function setSearching(on){
-    searching = on; find.hidden = !on; main.hidden = on;
+    searching = on; find.hidden = !on; main.hidden = on; if(on) extras.hidden = true;
     searchBtn.textContent = on ? 'Close search' : 'Search';
     older.hidden = newer.hidden = on; pick.hidden = on || dates.length < 2;
     if(on){ elDate.textContent = 'Search'; document.title = 'Drink Different, search'; }

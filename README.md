@@ -16,7 +16,7 @@ A fresh set of wine articles every morning, each with a ready-to-paste LinkedIn 
 - "Share on LinkedIn" opens LinkedIn with the article link filled in.
 - Topics on each article and a search across all past editions (`data/archive.json`).
 
-## Backlog
-- Feedback link under each draft ("too soft / spot on / not me") that opens a pre-filled email. Waiting on a dedicated Gmail address.
+- A small strip under the articles: fine-wine market snapshot (`data/market.json`), upcoming trade dates (`data/calendar.json`) and an "on this day" line.
+- "How were these drafts?" links under each article open a pre-filled email to drinkdifferent69@gmail.com. Review that inbox now and then and fold the feedback into `voice/voice-guide.md`.
 
 The drafts are AI-written starting points. Check the article and the figures before posting.
