@@ -81,16 +81,18 @@
   .fb a{color:var(--lees);padding:6px 0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
   .fb a:hover{color:var(--claret)}
 
-  /* small extras under the articles */
-  .extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;padding:36px 0 40px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.5}
-  .extras h2{font-size:14.5px;font-weight:600;margin:0 0 8px}
-  .extras p{margin:0 0 6px;color:var(--ink)}
+  /* small extras under the date */
+  .extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 48px;margin-top:36px;font-size:14px;line-height:1.5}
+  .extras h2{font-size:14px;font-weight:600;margin:0 0 4px}
+  .extras p{margin:0}
   .extras .dim,.extras a{color:var(--lees)}
+  .extras b{font-weight:600}
   .extras a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
   .extras a:hover{color:var(--claret)}
   .extras ul{list-style:none;margin:0;padding:0}
-  .extras li{display:flex;gap:12px;margin-bottom:4px}
-  .extras li span:first-child{flex:0 0 5.6em;color:var(--lees);font-variant-numeric:tabular-nums}
+  .extras li{display:flex;gap:10px}
+  .extras li span:first-child{flex:0 0 5.4em;color:var(--lees);font-variant-numeric:tabular-nums}
+  .extras:not([hidden]) ~ .pieces{margin-top:40px}
 
   /* search */
   .find{margin-top:40px}
@@ -117,7 +119,9 @@
     .pieces{margin-top:44px}
     .piece{grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 0}
     .about{position:static}
-    .extras{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 0 32px}
+    .extras{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+    .extras .wide{display:none}
+    .extras:not([hidden]) ~ .pieces{margin-top:32px}
   }
   @media (prefers-reduced-motion:reduce){.copy{transition:none}}
 </style>
@@ -137,6 +141,8 @@
   <h1 class="date" id="date" aria-live="polite">&nbsp;</h1>
   <p class="lede" id="lede">&nbsp;</p>
 
+  <aside class="extras" id="extras" hidden aria-label="Also today"></aside>
+
   <section class="find" id="find" hidden aria-label="Search past editions">
     <div class="row">
       <input id="q" type="search" placeholder="Search titles and summaries" aria-label="Search titles and summaries" autocomplete="off">
@@ -148,8 +154,6 @@
   </section>
 
   <main class="pieces" id="main"></main>
-
-  <aside class="extras" id="extras" hidden aria-label="Also today"></aside>
 
   <p class="note">The posts are drafts. Read the piece and check the figures before you post.</p>
 </div>
@@ -310,14 +314,16 @@
     extras.textContent = '';
     var latest = pos === 0, mk = side && side.market, cal = side && side.calendar;
     if(latest && mk && mk.lines && mk.lines.length){
-      var c1 = col('Market');
-      c1.appendChild(el('p','dim', (mk.source || '') + ', ' + (mk.basis || '').toLowerCase() + ' to ' + fmt(mk.as_of, {day:'numeric', month:'long'})));
-      var u1 = el('ul'); mk.lines.forEach(function(r){ var li = el('li'); li.appendChild(el('span', null, r[1])); li.appendChild(el('span', null, r[0])); u1.appendChild(li); }); c1.appendChild(u1);
-      if(mk.read){ var pr = el('p', null, mk.read + ' '); pr.style.marginTop = '8px'; if(mk.url) pr.appendChild(src(mk.url)); c1.appendChild(pr); }
+      var c1 = col('Market'), pm = el('p','wide');
+      mk.lines.forEach(function(r, n){ pm.appendChild(document.createTextNode((n ? ', ' : '') + r[0] + ' ')); pm.appendChild(el('b', null, r[1])); });
+      c1.appendChild(pm);
+      if(mk.read) c1.appendChild(el('p', null, mk.read));
+      var pd = el('p','dim', (mk.source || '') + ', ' + (mk.basis || '').toLowerCase() + ' to ' + fmt(mk.as_of, {day:'numeric', month:'long'}) + '. ');
+      if(mk.url) pd.appendChild(src(mk.url)); c1.appendChild(pd);
       extras.appendChild(c1);
     }
     if(latest && cal && cal.length){
-      var next = cal.filter(function(e){ return (e.end || e.start) >= ed.date; }).sort(function(x, y){ return x.start < y.start ? -1 : 1; }).slice(0, 4);
+      var next = cal.filter(function(e){ return (e.end || e.start) >= ed.date; }).sort(function(x, y){ return x.start < y.start ? -1 : 1; }).slice(0, 3);
       if(next.length){
         var c2 = col('Coming up'), u2 = el('ul');
         next.forEach(function(e){ var li = el('li'); li.appendChild(el('span', null, span(e.start, e.end))); var n = el('span'); n.appendChild(e.url ? src(e.url, e.name) : document.createTextNode(e.name)); if(e.place) n.appendChild(document.createTextNode(', ' + e.place)); li.appendChild(n); u2.appendChild(li); });
