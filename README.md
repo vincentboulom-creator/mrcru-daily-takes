@@ -12,7 +12,7 @@ A fresh set of wine articles every morning, each with a ready-to-paste LinkedIn 
 ## What the page does
 - Shows each day's edition at https://drinkdifferent.today, pick of the day first.
 - Every post can be edited before copying; edits are kept in the reader's browser only.
-- A Natural / Punchy switch per article, and "Try another opening" on the company post.
+- A Natural / Punchy switch per article, and "Try another opening" on the company post, and "Try another version" on the personal repost (three options each).
 - "Share on LinkedIn" opens LinkedIn with the article link filled in.
 - Topics on each article and a search across all past editions (`data/archive.json`).
 

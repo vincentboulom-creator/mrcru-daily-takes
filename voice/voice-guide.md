@@ -43,6 +43,11 @@ Two extra openings per company post, for each version. The first line decides wh
 - Natural openings are one or two full sentences. Punchy openings are one or two short lines.
 - Do not repeat a figure in the opening that the next paragraph states again.
 
+## Alternative personal reposts
+Two extra personal reposts for each version, so he has three to choose from. Each stands alone and comes at the take differently: one might lean on a figure, one on a principle, one on a dry aside. They must not be rewordings of each other.
+- Natural: one or two full sentences. Punchy: one to three short lines.
+- Same rules as any personal repost: no hashtag, only facts from the article.
+
 ## Real posts (reference only)
 
 ### Gen Z / generations (EN)

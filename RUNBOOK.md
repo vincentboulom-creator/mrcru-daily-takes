@@ -15,6 +15,7 @@ Each morning's run adds one new edition to this repo. The page at the repo's Git
    - `company_post` and `personal_post`: the natural version ("Sounding human" rules).
    - `company_post_punchy` and `personal_post_punchy`: the punchy version of the same take ("Punchy version" rules).
    - `company_hooks` and `company_hooks_punchy`: two alternative openings for each company post. Each one must be able to replace the first paragraph of that version (everything before the first blank line) with the rest of the post still reading correctly.
+   - `personal_alts` and `personal_alts_punchy`: two alternative personal reposts for each version. Each is a complete repost on its own, taking a different way into the same take.
    Use only figures that appear in the article, in every version and every opening.
 7. Choose the pick of the day: the one article with the strongest, most postable take for a fine-wine trader in Asia-Pacific. Give it `"pick": true`. Exactly one article per edition has it.
 8. Write `data/<date>.json` (schema below), add the date to the front of `data/index.json`, append the edition's URLs to `data/seen.json`, and append one entry per article to `data/archive.json` (the search index: `date`, `title`, `source`, `url`, `published`, `language`, `tags`, `summary`, `angle`, `pick`).
@@ -43,7 +44,8 @@ If a piece fits none of these, use the closest one. Do not invent new topics dur
       "tags": ["", ""], "pick": true,
       "summary": "", "angle": "",
       "company_post": "", "personal_post": "", "company_hooks": ["", ""],
-      "company_post_punchy": "", "personal_post_punchy": "", "company_hooks_punchy": ["", ""]
+      "company_post_punchy": "", "personal_post_punchy": "", "company_hooks_punchy": ["", ""],
+      "personal_alts": ["", ""], "personal_alts_punchy": ["", ""]
     }
   ]
 }

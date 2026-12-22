@@ -187,7 +187,7 @@
   }
 
   /* One editable post. v = {natural:{text,hooks}, punchy:{text,hooks}} */
-  function post(name, v, keyBase){
+  function post(name, v, keyBase, whole){
     var style = 'natural', idx = {natural:0, punchy:0};
     var box = el('section','post'), head = el('header'), ta = el('textarea');
     ta.rows = 1; ta.spellcheck = true; ta.setAttribute('aria-label', name + ' post, editable');
@@ -196,20 +196,21 @@
     head.appendChild(cp); box.appendChild(head); box.appendChild(ta);
 
     var tools = el('div','tools'), left = el('div'), right = el('div');
-    var alt = btn(null,'Try another opening'), altNote = el('span'), count = el('span'), reset = btn(null,'Undo my edits');
+    var alt = btn(null, whole ? 'Try another version' : 'Try another opening'), altNote = el('span'), count = el('span'), reset = btn(null,'Undo my edits');
     left.appendChild(alt); left.appendChild(altNote); right.appendChild(reset); right.appendChild(count);
     tools.appendChild(left); tools.appendChild(right); box.appendChild(tools);
 
     function cur(){ return v[style] && v[style].text ? v[style] : v.natural; }
-    function openings(){ var c = cur(); return [c.text.split('\n\n')[0]].concat(c.hooks || []); }
+    function openings(){ var c = cur(); return [whole ? c.text : c.text.split('\n\n')[0]].concat(c.hooks || []); }
+    function pristine(){ var o = openings()[idx[style]] || ''; if(whole) return o; var base = cur().text, cut = base.indexOf('\n\n'); return o + (cut >= 0 ? base.slice(cut) : ''); }
     function key(){ return keyBase + '|' + style; }
     function grow(){ ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
     function refresh(){
       var n = openings().length;
       alt.hidden = n < 2; altNote.hidden = n < 2 || idx[style] === 0;
-      altNote.textContent = 'Opening ' + (idx[style] + 1) + ' of ' + n;
+      altNote.textContent = (whole ? 'Version ' : 'Opening ') + (idx[style] + 1) + ' of ' + n;
       count.textContent = ta.value.length.toLocaleString('en-GB') + ' characters';
-      reset.hidden = ta.value === cur().text;
+      reset.hidden = ta.value === pristine();
       grow();
     }
     function load(){ var saved = get(key()); ta.value = saved != null ? saved : cur().text; if(saved == null) idx[style] = 0; refresh(); }
@@ -219,7 +220,7 @@
     alt.addEventListener('click', function(){
       var o = openings(); idx[style] = (idx[style] + 1) % o.length;
       var cut = ta.value.indexOf('\n\n');
-      ta.value = o[idx[style]] + (cut >= 0 ? ta.value.slice(cut) : '');
+      ta.value = whole ? o[idx[style]] : o[idx[style]] + (cut >= 0 ? ta.value.slice(cut) : '');
       save(); refresh();
     });
     reset.addEventListener('click', function(){ put(key(), null); idx[style] = 0; ta.value = cur().text; refresh(); });
@@ -270,7 +271,7 @@
 
       var base = 'dd|' + ed.date + '|' + (a.url || a.title);
       var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}}, base + '|c');
-      var pe = post('Personal repost', {natural:{text:a.personal_post || ''}, punchy:{text:a.personal_post_punchy}}, base + '|p');
+      var pe = post('Personal repost', {natural:{text:a.personal_post || '', hooks:a.personal_alts}, punchy:{text:a.personal_post_punchy, hooks:a.personal_alts_punchy}}, base + '|p', true);
       var begin, bn, bp;
 
       if(a.company_post_punchy || a.personal_post_punchy){
