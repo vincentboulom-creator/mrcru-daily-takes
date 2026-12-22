@@ -86,7 +86,7 @@
   .extras h2{font-size:14px;font-weight:600;margin:0 0 4px}
   .extras p{margin:0}
   .extras .dim,.extras a{color:var(--lees)}
-  .figs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:1px 28px;margin:0 0 8px}
+  .figs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:1px 28px;margin:0 0 4px}
   .figs dt{margin:0}
   .figs dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
   .figs dd.down{color:var(--claret)}
@@ -123,7 +123,6 @@
     .piece{grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 0}
     .about{position:static}
     .extras{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
-    .extras .wide{display:none}
     .extras:not([hidden]) ~ .pieces{margin-top:32px}
   }
   @media (prefers-reduced-motion:reduce){.copy{transition:none}}
@@ -317,11 +316,10 @@
     extras.textContent = '';
     var latest = pos === 0, mk = side && side.market, cal = side && side.calendar;
     if(latest && mk && mk.lines && mk.lines.length){
-      var c1 = col('Market'), pm = el('dl','figs wide');
+      var c1 = col('Market'), pm = el('dl','figs');
       mk.lines.forEach(function(r){ pm.appendChild(el('dt', null, r[0])); var v = el('dd', null, r[1]); if(/^[\u2212-]/.test(r[1])) v.className = 'down'; pm.appendChild(v); });
       c1.appendChild(pm);
-      if(mk.read) c1.appendChild(el('p','dim', mk.read));
-      var pd = el('p','dim', (mk.source || '') + ', ' + (mk.basis || '').toLowerCase() + ' to ' + fmt(mk.as_of, {day:'numeric', month:'long'}) + '. ');
+      var pd = el('p','dim', (mk.source || '') + ', ' + (mk.basis || '').toLowerCase() + ' to ' + fmt(mk.as_of, {day:'numeric', month:'short'}) + '. ');
       if(mk.url) pd.appendChild(src(mk.url)); c1.appendChild(pd);
       extras.appendChild(c1);
     }
