@@ -155,5 +155,69 @@
   "summary": "Kathleen Willcox argues that wine value now sits at two ends: extreme bargains, such as Cameron Hughes selling négociant wines at roughly 70% below the original brand's price amid about 27 million gallons of unsold California bulk wine, and personal estate experiences like Peterson Winery, with $18 to $60 bottles and a refundable $20 tasting.",
   "angle": "The bargain and the real place both make sense; it is the mid-priced bottle with an uncheckable story that is exposed.",
   "pick": false
+ },
+ {
+  "date": "2026-12-24",
+  "title": "India Will Cut Tariffs on Eligible European Wines to as Low as 20% Under E.U. Deal",
+  "source": "Vinetur",
+  "url": "https://www.vinetur.com/en/20261222113862/india-will-cut-tariffs-on-eligible-european-wines-to-as-low-as-20-under-eu-deal.html",
+  "published": "2026-12-22",
+  "language": "en",
+  "tags": [
+   "Trade & tariffs",
+   "Asia-Pacific",
+   "Pricing"
+  ],
+  "summary": "Vinetur reports that the India-EU agreement signed on 16 December phases Indian duties on European wine down to 30% for bottles priced between €2.50 and €10 and to 20% above €10, with anything under €2.50 excluded. The benefit lands on the premium end, in a country where wine is about 2% of alcohol consumption by value and state taxes still shape shelf prices.",
+  "angle": "India is opening its wine market from the top down, which rewards patience and brand building rather than cheap volume.",
+  "pick": true
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Le vin français revient aux États-Unis : +10 % en volume, mais -6 % sur le prix moyen",
+  "source": "Vinabox",
+  "url": "https://www.vinabox.fr/actu/filiere-business/export-vin-francais-etats-unis-2026-volume-prix-moyen/",
+  "published": "2026-12-23",
+  "language": "fr",
+  "tags": [
+   "United States",
+   "Pricing",
+   "France"
+  ],
+  "summary": "À partir de la note de conjoncture de FranceAgriMer de décembre, Vinabox relève que la France a exporté 1,57 million d'hectolitres de vin vers les États-Unis de janvier à octobre 2026 : +10 % en volume, mais seulement +3 % en valeur, à 1,70 milliard d'euros. Le prix moyen à la frontière recule de 6 %, à 10,84 € le litre, après une année 2025 perturbée par les droits de douane.",
+  "angle": "Les volumes reviennent plus vite que la valeur : tant que le rebond se paie en prix moyen, ce n'est pas encore une reconquête.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-24",
+  "title": "The Global Bulk Wine Market Remained Stagnant in December",
+  "source": "Vinetur",
+  "url": "https://www.vinetur.com/en/20261217113482/the-global-bulk-wine-market-remained-stagnant-in-december.html",
+  "published": "2026-12-17",
+  "language": "en",
+  "tags": [
+   "Production",
+   "Consumption",
+   "Pricing"
+  ],
+  "summary": "Vinetur relays Ciatti's December Global Market Report: the bulk wine market is stuck because consumption is still falling faster than supply. The OIV's first estimate puts 2026 world production at 220 to 230 million hectolitres, a plateau, while California's output is back at 1990s levels with a drinking-age population about 30% larger.",
+  "angle": "Smaller harvests were supposed to bring pricing power back and have not, because what the market is short of is drinkers.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-24",
+  "title": "7 Wine Trends I Hope Die In 2027",
+  "source": "French Wine Tutor (Katie Melchior)",
+  "url": "https://frenchwinetutor.substack.com/p/7-wine-trends-i-hope-die-in-2027",
+  "published": "2026-12-20",
+  "language": "en",
+  "tags": [
+   "Elitism & access",
+   "Marketing",
+   "Technology"
+  ],
+  "summary": "Katie Melchior's year-end Substack post lists seven wine habits she wants gone in 2027, among them trophy-bottle posts, glassware shaming, \"inclusive\" events that sell out in minutes, AI-written content and recommendations, and blind loyalty to the Michelin Guide.",
+  "angle": "The gatekeeping has moved from the cellar to the feed: trophy posts, glass snobbery and instantly sold-out \"inclusive\" events all tell newcomers they are not invited.",
+  "pick": false
  }
 ]
