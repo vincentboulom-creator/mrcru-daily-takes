@@ -16,7 +16,7 @@ A fresh set of wine articles every morning, each with a ready-to-paste LinkedIn 
 - "Post on LinkedIn" on the MrCru post opens LinkedIn's composer pre-filled with the text in the box plus the article link (and copies it as a fallback). He switches the author to the MrCru page in the composer.
 - Topics on each article and a search across all past editions (`data/archive.json`).
 
-- A small strip under the date: fine-wine market snapshot (`data/market.json`), upcoming trade dates (`data/calendar.json`) and an "on this day" line.
+- A small strip under the date: upcoming trade dates (`data/calendar.json`) and an "on this day" line.
 - "How were these drafts?" links under each article open a pre-filled email to drinkdifferent69@gmail.com. Review that inbox now and then and fold the feedback into `voice/voice-guide.md`.
 
 The drafts are AI-written starting points. Check the article and the figures before posting.

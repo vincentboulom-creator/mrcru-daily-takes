@@ -86,14 +86,10 @@
   .fb a:hover{color:var(--claret)}
 
   /* small extras under the date */
-  .extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 48px;margin-top:36px;font-size:14px;line-height:1.5}
+  .extras{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 64px;margin-top:36px;font-size:14px;line-height:1.5}
   .extras h2{font-size:14px;font-weight:600;margin:0 0 4px}
-  .extras p{margin:0}
+  .extras p{margin:0;max-width:60ch}
   .extras .dim,.extras a{color:var(--lees)}
-  .figs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:1px 28px;margin:0 0 4px}
-  .figs dt{margin:0}
-  .figs dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-  .figs dd.down{color:var(--claret)}
   .extras a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
   .extras a:hover{color:var(--claret)}
   .extras ul{list-style:none;margin:0;padding:0}
@@ -327,15 +323,7 @@
   function src(url, text){ var s = el('a', null, text || 'Source'); s.href = safeUrl(url); s.target = '_blank'; s.rel = 'noopener noreferrer'; return s; }
   function drawExtras(ed){
     extras.textContent = '';
-    var latest = pos === 0, mk = side && side.market, cal = side && side.calendar;
-    if(latest && mk && mk.lines && mk.lines.length){
-      var c1 = col('Market'), pm = el('dl','figs');
-      mk.lines.forEach(function(r){ pm.appendChild(el('dt', null, r[0])); var v = el('dd', null, r[1]); if(/^[\u2212-]/.test(r[1])) v.className = 'down'; pm.appendChild(v); });
-      c1.appendChild(pm);
-      var pd = el('p','dim', (mk.source || '') + ', ' + (mk.basis || '').toLowerCase() + ' to ' + fmt(mk.as_of, {day:'numeric', month:'short'}) + '. ');
-      if(mk.url) pd.appendChild(src(mk.url)); c1.appendChild(pd);
-      extras.appendChild(c1);
-    }
+    var latest = pos === 0, cal = side && side.calendar;
     if(latest && cal && cal.length){
       var next = cal.filter(function(e){ return (e.end || e.start) >= ed.date; }).sort(function(x, y){ return x.start < y.start ? -1 : 1; }).slice(0, 3);
       if(next.length){
@@ -353,8 +341,7 @@
   }
   function loadSide(){
     if(side || window.__PREVIEW__) return Promise.resolve();
-    return Promise.all([getJSON('data/market.json').catch(function(){ return null; }), getJSON('data/calendar.json').catch(function(){ return null; })])
-      .then(function(r){ side = {market:r[0], calendar:r[1]}; });
+    return getJSON('data/calendar.json').catch(function(){ return null; }).then(function(r){ side = {calendar:r}; });
   }
   function regrow(){ growers.forEach(function(g){ g(); }); }
   window.addEventListener('resize', regrow);

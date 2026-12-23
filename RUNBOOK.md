@@ -21,7 +21,6 @@ Each morning's run adds one new edition to this repo. The page at the repo's Git
 8. Write `data/<date>.json` (schema below), add the date to the front of `data/index.json`, append the edition's URLs to `data/seen.json`, and append one entry per article to `data/archive.json` (the search index: `date`, `title`, `source`, `url`, `published`, `language`, `tags`, `summary`, `angle`, `pick`).
 9. Small extras (shown in a small strip under the date; keep them short):
    - `on_this_day` in the edition file, every day: one event from wine history that happened on today's month and day. Find it on a web page you opened today and link that page. One sentence, under 30 words, in your own words. Never write it from memory; if you cannot find a sourced one, leave the field out.
-   - `data/market.json`, on Mondays (Bangkok) or whenever a piece you read today reports newer fine-wine index figures than the file's `as_of` date: replace the figures. At most five lines, only figures from the source, and the source's link. The page shows the figures only, so no commentary is needed. If nothing newer exists, leave the file alone.
    - `data/calendar.json`, on Mondays (Bangkok): remove events that have ended, check the dates of the next four against the organisers' own sites, and add major trade dates in the next six months that are missing (international wine fairs, Bordeaux en primeur week, landmark auctions, Asia-Pacific events first). Keep at most twelve entries, each with a link.
 10. Validate that every file you changed parses as JSON, commit as `Edition <date>`, and push to `main`.
 
@@ -52,6 +51,5 @@ If a piece fits none of these, use the closest one. Do not invent new topics dur
 ```
 Leave `pick` out of the articles that are not the pick.
 
-`data/market.json`: `{"as_of": "YYYY-MM-DD", "basis": "Year to date", "source": "", "url": "", "lines": [["Index name", "+1.6%"]]}`
 
 `data/calendar.json`: `[{"start": "YYYY-MM-DD", "end": "YYYY-MM-DD", "name": "", "place": "", "url": ""}]`
