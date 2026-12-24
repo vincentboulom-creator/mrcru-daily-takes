@@ -219,5 +219,85 @@
   "summary": "Katie Melchior's year-end Substack post lists seven wine habits she wants gone in 2027, among them trophy-bottle posts, glassware shaming, \"inclusive\" events that sell out in minutes, AI-written content and recommendations, and blind loyalty to the Michelin Guide.",
   "angle": "The gatekeeping has moved from the cellar to the feed: trophy posts, glass snobbery and instantly sold-out \"inclusive\" events all tell newcomers they are not invited.",
   "pick": false
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Berry Bros & Rudd enregistre une perte avant impôt de 8,4 millions de livres sterling",
+  "source": "Vinetur",
+  "url": "https://www.vinetur.com/fr/20261219113667/berry-bros-rudd-posts-an-%C2%A384-million-pretax-loss.html",
+  "published": "2026-12-19",
+  "language": "fr",
+  "tags": [
+   "Fine wine market",
+   "Deals & finance",
+   "Bordeaux"
+  ],
+  "summary": "Vinetur rapporte que le négociant londonien Berry Bros & Rudd passe d'un bénéfice avant impôt de 1,5 million de livres à une perte de 8,4 millions sur l'exercice clos le 31 mars, avec un chiffre d'affaires sous-jacent en recul de 14,6 % à 192,9 millions. La chute des ventes en primeur représente 17,4 millions de livres, soit 53 % de la baisse.",
+  "angle": "Quand les primeurs expliquent plus de la moitié du recul d'un grand négociant, la question porte sur la raison d'acheter tôt, pas sur la météo.",
+  "pick": true
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Australian Grape Prices Slide as Wine Prices Rise",
+  "source": "Wine-Searcher",
+  "url": "https://www.wine-searcher.com/m/2026/12/australian-grape-prices-slide-as-wine-prices-rise",
+  "published": "2026-12-18",
+  "language": "en",
+  "tags": [
+   "Pricing",
+   "Asia-Pacific",
+   "Production"
+  ],
+  "summary": "Wine-Searcher reports that Australian growers were paid 6% less for grapes in 2026, at $570 a ton on the smallest crush since 2000, while the median retail price of Australian wine rose 2.6% over two years. Much of the smaller crop came from fruit left unpicked, so the surplus of about 124 million liters could return.",
+  "angle": "The grower carries the whole glut and the drinker never sees it, and a crop cut made by not picking is a pause rather than a fix.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-25",
+  "title": "On Drinkflation",
+  "source": "Tim Atkin MW",
+  "url": "https://timatkin.com/on-drinkflation/",
+  "published": "2026-12-16",
+  "language": "en",
+  "tags": [
+   "Pricing",
+   "Marketing",
+   "Regulation"
+  ],
+  "summary": "Tim Atkin, in a column first published in Harpers, looks at wines that have lowered their alcohol to save UK duty while keeping the price, starting from a one-star Tesco review of Hardy's Crest Shiraz. He contrasts that with yellow tail, which left its wines unchanged and took the number one slot in volume and value.",
+  "angle": "Lighter wine is fine; changing the liquid quietly to save duty spends the trust a brand is built on.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Ten Reasons Why I'll Never Give up on Wine",
+  "source": "The Morning Claret (Simon J Woolf)",
+  "url": "https://themorningclaret.com/p/ten-reasons-why-ill-never-give-up-on-wine",
+  "published": "2026-12-23",
+  "language": "en",
+  "tags": [
+   "Consumption",
+   "Elitism & access",
+   "Marketing"
+  ],
+  "summary": "Simon J Woolf's Christmas post lists ten reasons he will never give up on wine, among them refreshment, community, sharing, culture and relaxation. He argues a 75cl bottle is the perfect amount to share and that wine, needing a corkscrew, glasses and a table, makes people stop what they are doing.",
+  "angle": "The reasons people actually love wine are social and simple, and they are the ones the trade rarely sells.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Why Doesn't Non-Alcoholic Wine Cost Less? What It Takes to Take the Alcohol Out",
+  "source": "The Wine Fault Lines (Max Cellar)",
+  "url": "https://winefaultlines.substack.com/p/why-doesnt-non-alcoholic-wine-cost",
+  "published": "2026-12-19",
+  "language": "en",
+  "tags": [
+   "No & low alcohol",
+   "Pricing",
+   "Regulation"
+  ],
+  "summary": "Max Cellar explains that dealcoholized wine is made as ordinary wine first, then loses volume and gains processing and stabilisation costs, so in the US the roughly 21 cents of federal excise saved is used up. In the UK, where a 12.5% bottle carries about £2.87 of duty and a 0.5% one none, the tax saving is far larger.",
+  "angle": "Alcohol-free wine is not overpriced so much as unexplained, and the tax system decides how much room there is on price.",
+  "pick": false
  }
 ]
