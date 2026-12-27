@@ -426,5 +426,85 @@
   "summary": "Jérémy Degryse passe en revue pour Vinabox les neuf paris 2027 du sommelier britannique Tom Fahey, publiés dans The Buyer, du rosé foncé au cava vieilli, en rappelant qu'il s'agit d'intuitions de professionnel et non d'un sondage. Il y ajoute des données de recherche maison : 447 affichages en 28 jours sur la requête « vin trop corsé ».",
   "angle": "Les tendances sont écrites par ceux qui servent le vin, alors que les buveurs disent ce qu'ils veulent avec leurs propres mots dans un moteur de recherche ; c'est eux qu'il faut écouter d'abord.",
   "pick": false
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Chinese Winemakers Pitch Their Bottles for Hotpot and Barbecue",
+  "source": "Vinetur",
+  "url": "https://www.vinetur.com/en/20261225114049/chinese-winemakers-pitch-their-bottles-for-hotpot-and-barbecue.html",
+  "published": "2026-12-25",
+  "language": "en",
+  "tags": [
+   "China",
+   "Elitism & access",
+   "Consumption"
+  ],
+  "summary": "Vinetur reports that after domestic wine consumption in China fell 13% in 2025, Ningxia producers are turning to livestream deals, winery visits and pairings with hotpot and barbecue to reach drinkers beyond banquets and gift buyers. Changyu chairman Zhou Hongjiang says wine never really became part of everyday life for Chinese consumers.",
+  "angle": "China's wine slump is an occasion problem more than a price problem, and the producers taking wine to the hotpot table are fixing what decades of banquet positioning broke.",
+  "pick": true
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Mainland China's Wine Imports Rose 47% by Volume in November From a Year Earlier",
+  "source": "Vinetur",
+  "url": "https://www.vinetur.com/en/20261221113807/mainland-chinas-wine-imports-rose-47-by-volume-in-november-from-a-year-earlier.html",
+  "published": "2026-12-21",
+  "language": "en",
+  "tags": [
+   "China",
+   "Pricing",
+   "Trade & tariffs"
+  ],
+  "summary": "Customs figures reported by Vinetur show mainland China imported 15.17 million litres of wine in November, up 47% year on year, while value rose 15.3% to 742.75 million yuan, so the average litre fell 21.56% to 48.96 yuan. Over January to November volume is still down 1.4% and value up 3.3%.",
+  "angle": "One month of cheaper, bigger shipments runs against the year's trend, and without a country breakdown nobody should call it a comeback yet.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Florensac rejoint Pomérols : une cave de 200 000 hl qui pèse 38 % du Picpoul de Pinet",
+  "source": "Vinabox",
+  "url": "https://www.vinabox.fr/actu/filiere-business/fusion-pomerols-florensac-cave-cooperative-picpoul-de-pinet/",
+  "published": "2026-12-22",
+  "language": "fr",
+  "tags": [
+   "France",
+   "Production",
+   "Deals & finance"
+  ],
+  "summary": "Jérémy Degryse détaille pour Vinabox la fusion des caves coopératives de Florensac et de Pomérols, effective le 17 décembre 2026 après un vote unanime. L'ensemble, qui garde le nom de Costières de Pomérols, annonce près de 200 000 hl, 350 adhérents et environ 38 % du Picpoul de Pinet.",
+  "angle": "La fusion arrive quand le vrac devient incertain ; la taille ne vaudra quelque chose que si elle sert à vendre des bouteilles et à construire une marque.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Italy revolt against Usa \"Farm Bill\" which considers made in Italy excellences as \"common\" names",
+  "source": "WineNews",
+  "url": "https://winenews.it/en/italy-revolt-against-usa-farm-bill-which-considers-made-in-italy-excellences-as-common-names_611051/",
+  "published": "2026-12-21",
+  "language": "en",
+  "tags": [
+   "Trade & tariffs",
+   "Italy",
+   "United States"
+  ],
+  "summary": "WineNews reports Italian anger at a section of the new US Farm Bill that protects American producers' right to use food and wine names it considers common, including Aglianico, Barbera, Fiano, Lambrusco, Montepulciano and Nero d'Avola, in foreign markets. Italy's agriculture minister has written to the EU agriculture commissioner, and the US takes more than 24% of Italy's PDO and PGI wine exports.",
+  "angle": "Legal protection matters, but the fight over names will be decided in third markets by which producers buyers actually ask for.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-28",
+  "title": "What winemakers told me in 2026",
+  "source": "Wine Speak (Tom Marquardt)",
+  "url": "https://tomm142661.substack.com/p/what-winemakers-told-me-in-2026",
+  "published": "2026-12-26",
+  "language": "en",
+  "tags": [
+   "Marketing",
+   "Production",
+   "United States"
+  ],
+  "summary": "In his 40th year of writing about wine, Tom Marquardt looks back at a year of conversations with winemakers, from Giorgi Iukuridze making wine in Ukraine while dodging missiles to Philippe Langner farming 30-degree slopes on Atlas Peak through shatter, wildfire and smoke taint. He notes the dramatic drop in wine sales but keeps the focus on the people.",
+  "angle": "Wine's most persuasive asset is the people who make it, and the trade keeps selling soil and scores instead.",
+  "pick": false
  }
 ]
