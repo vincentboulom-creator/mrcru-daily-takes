@@ -48,6 +48,13 @@ Two extra personal reposts for each version, so he has three to choose from. Eac
 - Natural: one or two full sentences. Punchy: one to three short lines.
 - Same rules as any personal repost: no hashtag, only facts from the article.
 
+## X version
+One short version of the company post for X, per article. It is the same take compressed, not the LinkedIn post cut off.
+- At most 250 characters, counting line breaks and the hashtag. No link in the text; the page adds it.
+- Lead with the single strongest figure or fact from the article, then the take in one or two short lines.
+- End with `#drinkdifferent` on its own line. No other hashtags, no @ mentions, no thread numbering.
+- Same language as the article. Same rules as everywhere else: only figures from the article, no em dashes.
+
 ## Real posts (reference only)
 
 ### Gen Z / generations (EN)

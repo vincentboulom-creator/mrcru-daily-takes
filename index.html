@@ -66,6 +66,12 @@
   .post{background:var(--blush);border-radius:10px;padding:18px 20px 12px}
   .post header{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
   .post h3{font-size:14.5px;font-weight:600;margin:0}
+  .lead{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+  .nets{display:flex;gap:12px;font-size:13.5px}
+  .nets button{background:none;border:0;padding:4px 0;min-height:32px;color:var(--lees);cursor:pointer;border-bottom:1.5px solid transparent}
+  .nets button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+  .nets button:hover{color:var(--claret)}
+  .tools .over{color:var(--claret);font-weight:600}
   .copy{font-size:14px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:8px 16px;min-height:38px;min-width:96px;cursor:pointer;transition:background-color .15s}
   .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .share{font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:6.5px 14px;min-height:38px;cursor:pointer}
@@ -186,27 +192,29 @@
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
   }
 
-  /* One editable post. v = {natural:{text,hooks}, punchy:{text,hooks}} */
-  function post(name, v, keyBase, whole, link){
-    var style = 'natural', idx = {natural:0, punchy:0};
+  /* One editable post. v = {natural:{text,hooks}, punchy:{text,hooks}}; x = the short version for X, if any */
+  function post(name, v, keyBase, whole, link, x){
+    var style = 'natural', net = 'li', idx = {natural:0, punchy:0, x:0};
     var box = el('section','post'), head = el('header'), ta = el('textarea');
     ta.rows = 1; ta.spellcheck = true; ta.setAttribute('aria-label', name + ' post, editable');
-    head.appendChild(el('h3', null, name));
-    var cp = btn('copy','Copy post'); cp.addEventListener('click', function(){ copy(ta.value, cp, 'Copy post', 'Copied'); });
-    var acts = el('div','acts');
-    if(link){
-      [['Post on X', 'Opening X', 'https://twitter.com/intent/tweet?text=', 'Opens X with this text and the article link filled in. Posts over 280 characters need X Premium.'],
-       ['Post on LinkedIn', 'Opening LinkedIn', 'https://www.linkedin.com/feed/?shareActive=true&text=', 'Opens LinkedIn with this text and the article link filled in.']].forEach(function(s){
-        var sh = btn('share', s[0]);
-        sh.title = s[3] + ' The text is also copied, in case you need to paste it.';
-        sh.addEventListener('click', function(){
-          var text = ta.value.replace(/\s+$/, '') + '\n\n' + link;
-          copy(text, sh, s[0], s[1]);
-          window.open(s[2] + encodeURIComponent(text), '_blank', 'noopener');
-        });
-        acts.appendChild(sh);
-      });
+    var lead = el('div','lead'), bl = null, bx = null; lead.appendChild(el('h3', null, name));
+    if(x){
+      var nets = el('div','nets'); nets.setAttribute('role','group'); nets.setAttribute('aria-label','Written for');
+      bl = btn(null,'LinkedIn'); bx = btn(null,'X'); nets.appendChild(bl); nets.appendChild(bx); lead.appendChild(nets);
+      bl.addEventListener('click', function(){ net = 'li'; load(); }); bx.addEventListener('click', function(){ net = 'x'; load(); });
     }
+    head.appendChild(lead);
+    var acts = el('div','acts'), sh = null;
+    if(link){
+      sh = btn('share','Post on LinkedIn');
+      sh.addEventListener('click', function(){
+        var onX = net === 'x', text = ta.value.replace(/\s+$/, '') + '\n\n' + link;
+        copy(text, sh, onX ? 'Post on X' : 'Post on LinkedIn', onX ? 'Opening X' : 'Opening LinkedIn');
+        window.open((onX ? 'https://twitter.com/intent/tweet?text=' : 'https://www.linkedin.com/feed/?shareActive=true&text=') + encodeURIComponent(text), '_blank', 'noopener');
+      });
+      acts.appendChild(sh);
+    }
+    var cp = btn('copy','Copy post'); cp.addEventListener('click', function(){ copy(ta.value, cp, 'Copy post', 'Copied'); });
     acts.appendChild(cp); head.appendChild(acts); box.appendChild(head); box.appendChild(ta);
 
     var tools = el('div','tools'), left = el('div'), right = el('div');
@@ -214,30 +222,36 @@
     left.appendChild(alt); left.appendChild(altNote); right.appendChild(reset); right.appendChild(count);
     tools.appendChild(left); tools.appendChild(right); box.appendChild(tools);
 
-    function cur(){ return v[style] && v[style].text ? v[style] : v.natural; }
-    function openings(){ var c = cur(); return [whole ? c.text : c.text.split('\n\n')[0]].concat(c.hooks || []); }
-    function pristine(){ var o = openings()[idx[style]] || ''; if(whole) return o; var base = cur().text, cut = base.indexOf('\n\n'); return o + (cut >= 0 ? base.slice(cut) : ''); }
-    function key(){ return keyBase + '|' + style; }
+    function slot(){ return net === 'x' ? 'x' : style; }
+    function cur(){ if(net === 'x') return {text:x}; return v[style] && v[style].text ? v[style] : v.natural; }
+    function openings(){ var c = cur(); return [whole || net === 'x' ? c.text : c.text.split('\n\n')[0]].concat(c.hooks || []); }
+    function pristine(){ var o = openings()[idx[slot()]] || ''; if(whole || net === 'x') return o; var base = cur().text, cut = base.indexOf('\n\n'); return o + (cut >= 0 ? base.slice(cut) : ''); }
+    function key(){ return keyBase + '|' + slot(); }
     function grow(){ ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
     function refresh(){
-      var n = openings().length;
-      alt.hidden = n < 2; altNote.hidden = n < 2 || idx[style] === 0;
-      altNote.textContent = (whole ? 'Version ' : 'Opening ') + (idx[style] + 1) + ' of ' + n;
-      count.textContent = ta.value.length.toLocaleString('en-GB') + ' characters';
+      var n = openings().length, onX = net === 'x';
+      alt.hidden = n < 2; altNote.hidden = n < 2 || idx[slot()] === 0;
+      altNote.textContent = (whole ? 'Version ' : 'Opening ') + (idx[slot()] + 1) + ' of ' + n;
+      if(onX){
+        var used = ta.value.replace(/\s+$/, '').length + (link ? 25 : 0);
+        count.textContent = used + ' of 280 with the link'; count.className = used > 280 ? 'over' : '';
+      } else { count.textContent = ta.value.length.toLocaleString('en-GB') + ' characters'; count.className = ''; }
+      if(sh){ sh.textContent = onX ? 'Post on X' : 'Post on LinkedIn'; sh.title = 'Opens ' + (onX ? 'X' : 'LinkedIn') + ' with this text and the article link filled in. The text is also copied, in case you need to paste it.'; }
+      if(bl){ bl.setAttribute('aria-pressed', !onX); bx.setAttribute('aria-pressed', onX); }
       reset.hidden = ta.value === pristine();
       grow();
     }
-    function load(){ var saved = get(key()); ta.value = saved != null ? saved : cur().text; if(saved == null) idx[style] = 0; refresh(); }
+    function load(){ var saved = get(key()); ta.value = saved != null ? saved : cur().text; if(saved == null) idx[slot()] = 0; refresh(); }
     function save(){ put(key(), ta.value === cur().text ? null : ta.value); }
 
     ta.addEventListener('input', function(){ save(); refresh(); });
     alt.addEventListener('click', function(){
-      var o = openings(); idx[style] = (idx[style] + 1) % o.length;
+      var o = openings(); idx[slot()] = (idx[slot()] + 1) % o.length;
       var cut = ta.value.indexOf('\n\n');
-      ta.value = whole ? o[idx[style]] : o[idx[style]] + (cut >= 0 ? ta.value.slice(cut) : '');
+      ta.value = whole ? o[idx[slot()]] : o[idx[slot()]] + (cut >= 0 ? ta.value.slice(cut) : '');
       save(); refresh();
     });
-    reset.addEventListener('click', function(){ put(key(), null); idx[style] = 0; ta.value = cur().text; refresh(); });
+    reset.addEventListener('click', function(){ put(key(), null); idx[slot()] = 0; ta.value = cur().text; refresh(); });
 
     growers.push(grow);
     return {node: box, setStyle: function(s){ style = s; load(); }, init: load};
@@ -281,7 +295,7 @@
       }
 
       var base = 'dd|' + ed.date + '|' + (a.url || a.title);
-      var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}}, base + '|c', false, /^https?:\/\//i.test(a.url || '') ? a.url : null);
+      var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}}, base + '|c', false, /^https?:\/\//i.test(a.url || '') ? a.url : null, a.x_post || null);
       var pe = post('Personal repost', {natural:{text:a.personal_post || '', hooks:a.personal_alts}, punchy:{text:a.personal_post_punchy, hooks:a.personal_alts_punchy}}, base + '|p', true);
       var begin, bn, bp;
 
