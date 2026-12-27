@@ -195,14 +195,17 @@
     var cp = btn('copy','Copy post'); cp.addEventListener('click', function(){ copy(ta.value, cp, 'Copy post', 'Copied'); });
     var acts = el('div','acts');
     if(link){
-      var sh = btn('share','Post on LinkedIn');
-      sh.title = 'Opens LinkedIn with this text and the article link filled in. The text is also copied, in case you need to paste it.';
-      sh.addEventListener('click', function(){
-        var text = ta.value.replace(/\s+$/, '') + '\n\n' + link;
-        copy(text, sh, 'Post on LinkedIn', 'Opening LinkedIn');
-        window.open('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text), '_blank', 'noopener');
+      [['Post on X', 'Opening X', 'https://twitter.com/intent/tweet?text=', 'Opens X with this text and the article link filled in. Posts over 280 characters need X Premium.'],
+       ['Post on LinkedIn', 'Opening LinkedIn', 'https://www.linkedin.com/feed/?shareActive=true&text=', 'Opens LinkedIn with this text and the article link filled in.']].forEach(function(s){
+        var sh = btn('share', s[0]);
+        sh.title = s[3] + ' The text is also copied, in case you need to paste it.';
+        sh.addEventListener('click', function(){
+          var text = ta.value.replace(/\s+$/, '') + '\n\n' + link;
+          copy(text, sh, s[0], s[1]);
+          window.open(s[2] + encodeURIComponent(text), '_blank', 'noopener');
+        });
+        acts.appendChild(sh);
       });
-      acts.appendChild(sh);
     }
     acts.appendChild(cp); head.appendChild(acts); box.appendChild(head); box.appendChild(ta);
 
