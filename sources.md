@@ -42,6 +42,8 @@ Read each one through its feed: add `/feed` to the address (e.g. https://roberte
 - The Feiring Line (Alice Feiring) — https://feiring.substack.com — opinionated writing on wine and culture
 - Hudin (Miquel Hudin) — https://newsletter.hudin.com — wine media and European regions
 - Organic Wines Uncorked (Pam Strayer) — https://organicwineuncorked.substack.com — data-led pieces on market shifts
+- Jamie Goode — https://jamiegoode.substack.com — wine science made readable, plus trade and industry observations; free posts
+- Six Atmospheres (Tom Hewson) — https://sixatmospheres.substack.com — Champagne and sparkling wine; many posts are paid, use the free ones
 - Le vin en héritage (Sandrine Audegond) — https://sandrineaudegond.substack.com — French, wine as culture
 - Discovery: https://substack.com/top/wine and the Global Wine Newsletter Directory at https://grapenomad.substack.com/p/global-wine-newsletter-directory
 
