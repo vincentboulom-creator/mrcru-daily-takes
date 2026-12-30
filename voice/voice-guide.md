@@ -29,13 +29,44 @@ The real posts below lean hard on formulas. The drafts should keep his stance an
 - No em dashes, no "let's be honest", no "here's the thing", no rhetorical "Surprise?".
 - After drafting, reread and ask what still sounds generated, then fix that.
 
+## Built for reach (applies to every version)
+LinkedIn decides how far a post travels mostly on whether people stop, read to the end, and leave a real comment. Write for that.
+- The first two lines are the whole advert. Together they must make sense on their own in under about 200 characters, because that is all the feed shows before "see more". Lead with the most specific thing in the article: a figure, a named place, a blunt claim.
+- Use the plain words people search and follow for (fine wine, Bordeaux, Champagne, wine prices, Gen Z, Asia) in those first lines, where they fit naturally. No keyword stuffing.
+- Give a reason to read to the end. Natural posts run about 900 to 1,500 characters, punchy 500 to 900, provocative 700 to 1,200. Never pad to reach a length.
+- Short paragraphs of one to three lines with a blank line between them.
+- Include one line worth saving or quoting: the figure with its context, or the take in a sentence.
+- End on something a thoughtful person would answer in a sentence or two: a real question that follows from the article, or a position someone could disagree with. Never engagement bait ("Agree?", "Thoughts?", "Comment YES", "Like if you…"); LinkedIn suppresses it and it cheapens him.
+- One hashtag, `#drinkdifferent`. No links and no @ names in the text; the page handles the link.
+- Never the same skeleton twice in one edition. See "Punchy version" for shapes.
+
 ## Punchy version
 Each article also gets a second version of both posts, closer to how the real posts below are built. Same take, same facts, different delivery.
 - His signature shapes are welcome here: contrast, stacked short lines, lists of three, a slogan ending.
 - Shorter than the natural version: roughly 70 to 100 words for the company post, one or two lines for the personal repost.
 - Figures may sit in a bullet list.
 - It must still carry concrete specifics from the article, and it must not be the natural version with line breaks added. Write it fresh.
+- Vary the structure. The default "two-line opener, bullet list of stats, short closing lines" has been overused. Within one edition, every punchy post must use a different shape, and none may copy the shape of the same slot in yesterday's edition (read it before writing). Shapes to rotate through:
+  1. One figure alone on the first line, then what it means, no list.
+  2. A question first, answered by the facts in two or three sentences, ending on a statement.
+  3. A short scene or image (the shop, the list, the shelf), then the number that explains it.
+  4. The take stated flat in the first line, proof underneath, then the same take turned around.
+  5. A before / after or then / now contrast built from two figures.
+  6. A bullet list, but only when there are four or more figures, and placed last or first, not in the middle.
+  7. Three short paragraphs of prose with no line-stacking at all.
+- At most one edition post in three may contain a bullet list.
 - Still no em dashes, no invented figures, no health claims.
+
+## Provocative version
+A third version of both posts, written to start an argument he is happy to have. It takes the sharpest position the article can honestly support and commits to it.
+- Open with a claim a good share of the trade will dislike. Say the thing people in wine think and do not post.
+- Aim at ideas, habits, institutions and categories: the trade, the appellation system, the list, the pricing, the excuses. Never at a named individual, and never at drinkers or a generation; the customer is always the one being let down, not the one at fault.
+- Exaggerate the opinion, never the facts. Every figure is exactly as the article gives it, and at least two concrete facts must back the claim. No invented numbers, no health claims.
+- It must be a position he would defend in the comments. If it only works as a headline, rewrite it.
+- Close with a direct challenge or a question that forces a side. Not bait phrases.
+- His signature shapes are welcome. Same variety rule as punchy: no two provocative posts in an edition share a structure.
+- The provocative personal repost is one or two lines that pick the fight in miniature.
+- Write `company_hooks_provocative` and `personal_alts_provocative` too, following the two sections below.
 
 ## Alternative openings
 Two extra openings per company post, for each version. The first line decides whether anyone reads on, so each opening should try a different way in: a number, a question, a plain statement of what happened, a provocation.

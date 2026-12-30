@@ -67,10 +67,10 @@
   .post header{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
   .post h3{font-size:14.5px;font-weight:600;margin:0}
   .lead{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
-  .nets{display:flex;gap:12px;font-size:13.5px}
-  .nets button{background:none;border:0;padding:4px 0;min-height:32px;color:var(--lees);cursor:pointer;border-bottom:1.5px solid transparent}
-  .nets button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-  .nets button:hover{color:var(--claret)}
+  .nets{display:inline-flex;background:#fff;border-radius:999px;padding:2px}
+  .nets button{background:none;border:0;border-radius:999px;padding:3px 12px;min-height:28px;font-size:13px;color:var(--lees);cursor:pointer}
+  .nets button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600}
+  .nets button:not([aria-pressed="true"]):hover{color:var(--claret)}
   .tools .over{color:var(--claret);font-weight:600}
   .copy{font-size:14px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:8px 16px;min-height:38px;min-width:96px;cursor:pointer;transition:background-color .15s}
   .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -194,7 +194,7 @@
 
   /* One editable post. v = {natural:{text,hooks}, punchy:{text,hooks}}; x = the short version for X, if any */
   function post(name, v, keyBase, whole, link, x){
-    var style = 'natural', net = 'li', idx = {natural:0, punchy:0, x:0};
+    var style = 'natural', net = 'li', idx = {natural:0, punchy:0, provocative:0, x:0};
     var box = el('section','post'), head = el('header'), ta = el('textarea');
     ta.rows = 1; ta.spellcheck = true; ta.setAttribute('aria-label', name + ' post, editable');
     var lead = el('div','lead'), bl = null, bx = null; lead.appendChild(el('h3', null, name));
@@ -295,17 +295,20 @@
       }
 
       var base = 'dd|' + ed.date + '|' + (a.url || a.title);
-      var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}}, base + '|c', false, /^https?:\/\//i.test(a.url || '') ? a.url : null, a.x_post || null);
-      var pe = post('Personal repost', {natural:{text:a.personal_post || '', hooks:a.personal_alts}, punchy:{text:a.personal_post_punchy, hooks:a.personal_alts_punchy}}, base + '|p', true);
-      var begin, bn, bp;
+      var co = post('MrCru page', {natural:{text:a.company_post || '', hooks:a.company_hooks}, punchy:{text:a.company_post_punchy, hooks:a.company_hooks_punchy}, provocative:{text:a.company_post_provocative, hooks:a.company_hooks_provocative}}, base + '|c', false, /^https?:\/\//i.test(a.url || '') ? a.url : null, a.x_post || null);
+      var pe = post('Personal repost', {natural:{text:a.personal_post || '', hooks:a.personal_alts}, punchy:{text:a.personal_post_punchy, hooks:a.personal_alts_punchy}, provocative:{text:a.personal_post_provocative, hooks:a.personal_alts_provocative}}, base + '|p', true);
+      var begin, now = 'natural';
+      var kinds = [['natural','Natural']];
+      if(a.company_post_punchy || a.personal_post_punchy) kinds.push(['punchy','Punchy']);
+      if(a.company_post_provocative || a.personal_post_provocative) kinds.push(['provocative','Provocative']);
 
-      if(a.company_post_punchy || a.personal_post_punchy){
+      if(kinds.length > 1){
         var sw = el('div','styles'); sw.setAttribute('role','group'); sw.setAttribute('aria-label','Writing style');
-        bn = btn(null,'Natural'); bp = btn(null,'Punchy');
-        var set = function(s, remember){ bn.setAttribute('aria-pressed', s === 'natural'); bp.setAttribute('aria-pressed', s === 'punchy'); co.setStyle(s); pe.setStyle(s); if(remember) put('dd|style', s); };
-        bn.addEventListener('click', function(){ set('natural', true); }); bp.addEventListener('click', function(){ set('punchy', true); });
-        sw.appendChild(bn); sw.appendChild(bp); posts.appendChild(sw);
-        begin = function(){ set(get('dd|style') === 'punchy' ? 'punchy' : 'natural', false); };
+        var sbtns = {};
+        var set = function(s, remember){ now = s; kinds.forEach(function(k){ sbtns[k[0]].setAttribute('aria-pressed', k[0] === s); }); co.setStyle(s); pe.setStyle(s); if(remember) put('dd|style', s); };
+        kinds.forEach(function(k){ var b = btn(null, k[1]); sbtns[k[0]] = b; b.addEventListener('click', function(){ set(k[0], true); }); sw.appendChild(b); });
+        posts.appendChild(sw);
+        begin = function(){ var want = get('dd|style'); set(sbtns[want] ? want : 'natural', false); };
       } else {
         begin = function(){ co.init(); pe.init(); };
       }
@@ -314,7 +317,7 @@
       ['Spot on','Too soft','Not me'].forEach(function(verdict){
         var l = el('a', null, verdict); l.href = 'mailto:' + FEEDBACK;
         l.addEventListener('click', function(){
-          var style = bp && bp.getAttribute('aria-pressed') === 'true' ? 'Punchy' : 'Natural';
+          var style = now.charAt(0).toUpperCase() + now.slice(1);
           l.href = 'mailto:' + FEEDBACK + '?subject=' + encodeURIComponent('Draft feedback: ' + verdict) + '&body=' + encodeURIComponent('Edition: ' + fmt(ed.date, {day:'numeric', month:'long', year:'numeric'}) + '\nPiece: ' + a.title + '\nStyle: ' + style + '\nVerdict: ' + verdict + '\n\nWhat would you change?\n');
         });
         fb.appendChild(l);
