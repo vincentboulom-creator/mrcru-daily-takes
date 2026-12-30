@@ -634,5 +634,53 @@
   "summary": "In the food and beverage section of his 2027 predictions, Daniel Hettwer argues cocktails will gain ground on wine in premium hospitality. He cites NielsenIQ data showing 27% of US bar and restaurant patrons drank cocktails in the past month against 24% for table wine, and BinWise gross margins of 86.1% for cocktails, 78.9% for wine by the glass and 70.1% for wine by the bottle.",
   "angle": "Restaurants earn more on a cocktail nobody can price-check than on a bottle everybody can, so wine has to make its list worth choosing again.",
   "pick": false
+ },
+ {
+  "date": "2026-12-31",
+  "title": "#31: The 2026 Fine Wine Report: From Correction to Conviction",
+  "source": "Label Drinker (Substack)",
+  "url": "https://labeldrinker.substack.com/p/31-the-2026-fine-wine-report-from",
+  "published": "2026-12-29",
+  "language": "en",
+  "tags": [
+   "Fine wine market",
+   "Burgundy",
+   "Bordeaux"
+  ],
+  "summary": "The Label Drinker newsletter's year-end review of Liv-ex data has the Fine Wine 1000 up approximately 1.4% for 2026, with the gains concentrated in a few names: Domaine Leflaive leads the Power 100 with a 7.6% gain and Dom Pérignon climbed thirteen places to second. The Bordeaux 500 ended the third quarter at -0.2%, and the report argues the assumption that all fine wine appreciates is gone.",
+  "angle": "Fine wine no longer rises as a category, and a market where buyers have to choose a producer for a reason is healthier than one where everything went up together.",
+  "pick": true
+ },
+ {
+  "date": "2026-12-31",
+  "title": "New Zealand Shipped 6.05% More Wine Overseas but Earned Just 0.48% More",
+  "source": "Vinetur",
+  "url": "https://www.vinetur.com/en/20261230114369/new-zealand-shipped-605-more-wine-overseas-but-earned-just-048-more.html",
+  "published": "2026-12-30",
+  "language": "en",
+  "tags": [
+   "Asia-Pacific",
+   "Pricing",
+   "China"
+  ],
+  "summary": "Stats NZ figures published by New Zealand Winegrowers show wine exports of 306.23 million litres in the year to June 2026, up 6.05%, while earnings rose only 0.48% to NZ$2.108 billion as the average value fell from NZ$7.27 to NZ$6.88 a litre. Shipments to China grew 71.91% with value per litre down 27.71%.",
+  "angle": "Export growth that depends on each litre being worth less is hard to reverse, especially in Asian markets that remember the first price they were offered.",
+  "pick": false
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Sales of Half Bottles of Wine More Than Double at Selfridges",
+  "source": "Vinetur",
+  "url": "https://www.vinetur.com/en/20261230114351/sales-of-half-bottles-of-wine-more-than-double-at-selfridges.html",
+  "published": "2026-12-30",
+  "language": "en",
+  "tags": [
+   "Retail",
+   "Elitism & access",
+   "Pricing"
+  ],
+  "summary": "Selfridges says sales of 375ml wine bottles have more than doubled over the past year, as customers choose a smaller bottle of a more expensive wine; it now stocks almost 100 wines in the format with a dedicated display at Oxford Street. NielsenIQ has UK rosé half-bottle sales up 28% by value, and a Cambridge merchant sells halves of Chablis at around £15 to customers who do not buy the £30 bottle.",
+  "angle": "The half bottle is the cheapest way to let a new customer into better wine, and the trade still treats it as an afterthought.",
+  "pick": false
  }
 ]
